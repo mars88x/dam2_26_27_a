@@ -1,11 +1,10 @@
-import 'dart:convert';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import '../red/recursos_service.dart';
-import '../red/api_pruebas.dart';
 import '../red/traza.dart';
 
 class RedBloque3Screen extends StatefulWidget {
@@ -18,11 +17,15 @@ class RedBloque3Screen extends StatefulWidget {
 class _RedBloque3ScreenState extends State<RedBloque3Screen> {
   final servicio = RecursosService();
 
+  final pantallaA = GlobalKey<PantallaRecursoState>();
+  final pantallaB = GlobalKey<PantallaRecursoState>();
+
   bool _ejecutando = false;
   int _progreso = 0;
+  int _pantallaActual = 0;
   String _resultado = 'Pendiente de realizar';
 
-  Future<void> _probarSinProteccion() async {
+  Future<void> _probar(bool proteccion) async {
     setState(() {
       _ejecutando = true;
       _progreso = 0;
@@ -31,27 +34,22 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
 
     Traza.limpiar();
 
+    final modo = proteccion ? 'CON PROTECCION' : 'SIN PROTECCION';
+
+    final prefijo = DateTime.now().microsecondsSinceEpoch;
+
+    Traza.anota('INICIO: 100 pruebas $modo');
+
     try {
-      final reinicio = await http.get(urlApi('/reiniciar'));
-
-      if (reinicio.statusCode != 200) {
-        throw Exception('Error al reiniciar');
-      }
-
-      Traza.anota('INICIO: 100 pruebas sin proteccion');
-
-      final prefijo = DateTime.now().microsecondsSinceEpoch;
-
       for (int i = 0; i < 100; i++) {
         if (!mounted) return;
 
         final id = 'mensaje-$prefijo-$i';
 
-        final pantallaA = PantallaA(servicio: servicio, id: id);
-
-        final pantallaB = PantallaB(servicio: servicio, id: id);
-
-        await Future.wait([pantallaA.solicitar(), pantallaB.solicitar()]);
+        await Future.wait([
+          pantallaA.currentState!.solicitar(id, proteccion),
+          pantallaB.currentState!.solicitar(id, proteccion),
+        ]);
 
         if (!mounted) return;
 
@@ -60,21 +58,23 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
         });
       }
 
-      final respuesta = await http.get(urlApi('/contador'));
+      final llamadas = Traza.lineas
+          .where((linea) => linea.contains('Solicitando recurso:'))
+          .toList();
 
-      if (respuesta.statusCode != 200) {
-        throw Exception('Error al consultar contador');
-      }
+      final recursos = llamadas
+          .map((linea) => linea.split('Solicitando recurso: ')[1])
+          .toSet();
 
-      final datos = jsonDecode(respuesta.body);
+      final duplicadas = llamadas.length - recursos.length;
 
       final resumen =
-          'Ejecuciones: 100\n'
-          'Total de llamadas: ${datos['total']}\n'
-          'Duplicadas: ${datos['duplicadas']}\n'
-          'Recursos diferentes: ${datos['ids']}';
+          'Ejecuciones: $_progreso\n'
+          'Total de llamadas: ${llamadas.length}\n'
+          'Duplicadas: $duplicadas\n'
+          'Recursos diferentes: ${recursos.length}';
 
-      Traza.anota('RESULTADO SIN PROTECCION');
+      Traza.anota('RESULTADO $modo');
       Traza.anota(resumen);
 
       if (mounted) {
@@ -92,7 +92,9 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
       }
     } finally {
       if (mounted) {
-        setState(() => _ejecutando = false);
+        setState(() {
+          _ejecutando = false;
+        });
       }
     }
   }
@@ -118,15 +120,48 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          const Text('Dos componentes solicitan el mismo recurso.'),
+          const Text('Dos pantallas solicitan el mismo recurso.'),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              TextButton(
+                onPressed: () {
+                  setState(() => _pantallaActual = 0);
+                },
+                child: const Text('Pantalla A'),
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() => _pantallaActual = 1);
+                },
+                child: const Text('Pantalla B'),
+              ),
+            ],
+          ),
+          IndexedStack(
+            index: _pantallaActual,
+            children: [
+              PantallaRecurso(
+                key: pantallaA,
+                nombre: 'Pantalla A',
+                servicio: servicio,
+              ),
+              PantallaRecurso(
+                key: pantallaB,
+                nombre: 'Pantalla B',
+                servicio: servicio,
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: _ejecutando ? null : _probarSinProteccion,
+            onPressed: _ejecutando ? null : () => unawaited(_probar(false)),
             child: const Text('100 pruebas sin proteccion'),
           ),
-          const ElevatedButton(
-            onPressed: null,
-            child: Text('100 pruebas con proteccion'),
+          ElevatedButton(
+            onPressed: _ejecutando ? null : () => unawaited(_probar(true)),
+            child: const Text('100 pruebas con proteccion'),
           ),
           const SizedBox(height: 16),
           LinearProgressIndicator(value: _progreso / 100),
@@ -143,10 +178,7 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Registro de peticiones',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
+              const Text('Registro de peticiones'),
               IconButton(
                 onPressed: _copiarTraza,
                 icon: const Icon(Icons.copy),
@@ -171,36 +203,61 @@ class _RedBloque3ScreenState extends State<RedBloque3Screen> {
   }
 }
 
-class PantallaA extends StatelessWidget {
+class PantallaRecurso extends StatefulWidget {
+  final String nombre;
   final RecursosService servicio;
-  final String id;
 
-  const PantallaA({super.key, required this.servicio, required this.id});
-
-  Future<http.Response> solicitar() {
-    Traza.anota('Pantalla A solicita $id');
-    return servicio.pedirRecurso(id);
-  }
+  const PantallaRecurso({
+    super.key,
+    required this.nombre,
+    required this.servicio,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return Text('Pantalla A: $id');
-  }
+  State<PantallaRecurso> createState() => PantallaRecursoState();
 }
 
-class PantallaB extends StatelessWidget {
-  final RecursosService servicio;
-  final String id;
+class PantallaRecursoState extends State<PantallaRecurso> {
+  String estado = 'Esperando peticiones';
 
-  const PantallaB({super.key, required this.servicio, required this.id});
+  Future<http.Response> solicitar(String id, bool proteccion) async {
+    setState(() {
+      estado = 'Solicitando $id';
+    });
 
-  Future<http.Response> solicitar() {
-    Traza.anota('Pantalla B solicita $id');
-    return servicio.pedirRecurso(id);
+    Traza.anota('${widget.nombre} solicita $id');
+
+    try {
+      final respuesta = proteccion
+          ? await widget.servicio.pedirRecurso(id)
+          : await widget.servicio.descargar(id);
+
+      if (mounted) {
+        setState(() {
+          estado = 'Recurso recibido: $id';
+        });
+      }
+
+      return respuesta;
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          estado = 'Error al solicitar recurso';
+        });
+      }
+
+      rethrow;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Text('Pantalla B: $id');
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.message),
+        title: Text(widget.nombre),
+        subtitle: Text(estado),
+      ),
+    );
   }
 }
