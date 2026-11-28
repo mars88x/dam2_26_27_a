@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'red_bloque1_screen.dart';
 import 'red_bloque2_screen.dart';
 import 'red_bloque3_screen.dart';
+import 'red_bloque4_screen.dart';
 
 class RedScreen extends StatelessWidget {
   const RedScreen({super.key});
@@ -36,6 +37,14 @@ class RedScreen extends StatelessWidget {
             onTap: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const RedBloque3Screen())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.low_priority),
+            title: const Text('Bloque 4 · Lo del usuario primero'),
+            subtitle: const Text('Cola con prioridad y sincronización de fondo'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const RedBloque4Screen()),
+            ),
           ),
         ],
       ),
