@@ -1,0 +1,4 @@
+﻿Recuento sin proteccion desde el registro de Android
+Total de llamadas: 200
+Recursos diferentes: 100
+Duplicadas: 100

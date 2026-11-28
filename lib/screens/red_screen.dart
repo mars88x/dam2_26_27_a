@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'red_bloque1_screen.dart';
 import 'red_bloque2_screen.dart';
+import 'red_bloque3_screen.dart';
 
-// Laboratorio de red de la actividad AI2 de PSP.
 class RedScreen extends StatelessWidget {
   const RedScreen({super.key});
 
@@ -28,6 +28,14 @@ class RedScreen extends StatelessWidget {
             onTap: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const RedBloque2Screen())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.content_copy),
+            title: const Text('Bloque 3 - No pedir dos veces lo mismo'),
+            subtitle: const Text('Peticiones duplicadas y sincronizacion'),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const RedBloque3Screen())),
           ),
         ],
       ),
