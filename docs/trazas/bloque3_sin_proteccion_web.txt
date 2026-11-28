@@ -1,0 +1,406 @@
+[16:10:22.624] INICIO: 100 pruebas SIN PROTECCION
+[16:10:22.625] Pantalla A solicita mensaje-1795878622624000-0
+[16:10:22.626] Solicitando recurso: mensaje-1795878622624000-0
+[16:10:22.630] Pantalla B solicita mensaje-1795878622624000-0
+[16:10:22.630] Solicitando recurso: mensaje-1795878622624000-0
+[16:10:23.062] Pantalla A solicita mensaje-1795878622624000-1
+[16:10:23.063] Solicitando recurso: mensaje-1795878622624000-1
+[16:10:23.063] Pantalla B solicita mensaje-1795878622624000-1
+[16:10:23.063] Solicitando recurso: mensaje-1795878622624000-1
+[16:10:23.497] Pantalla A solicita mensaje-1795878622624000-2
+[16:10:23.497] Solicitando recurso: mensaje-1795878622624000-2
+[16:10:23.497] Pantalla B solicita mensaje-1795878622624000-2
+[16:10:23.498] Solicitando recurso: mensaje-1795878622624000-2
+[16:10:23.929] Pantalla A solicita mensaje-1795878622624000-3
+[16:10:23.929] Solicitando recurso: mensaje-1795878622624000-3
+[16:10:23.930] Pantalla B solicita mensaje-1795878622624000-3
+[16:10:23.930] Solicitando recurso: mensaje-1795878622624000-3
+[16:10:24.359] Pantalla A solicita mensaje-1795878622624000-4
+[16:10:24.359] Solicitando recurso: mensaje-1795878622624000-4
+[16:10:24.359] Pantalla B solicita mensaje-1795878622624000-4
+[16:10:24.360] Solicitando recurso: mensaje-1795878622624000-4
+[16:10:24.794] Pantalla A solicita mensaje-1795878622624000-5
+[16:10:24.795] Solicitando recurso: mensaje-1795878622624000-5
+[16:10:24.795] Pantalla B solicita mensaje-1795878622624000-5
+[16:10:24.795] Solicitando recurso: mensaje-1795878622624000-5
+[16:10:25.219] Pantalla A solicita mensaje-1795878622624000-6
+[16:10:25.219] Solicitando recurso: mensaje-1795878622624000-6
+[16:10:25.220] Pantalla B solicita mensaje-1795878622624000-6
+[16:10:25.220] Solicitando recurso: mensaje-1795878622624000-6
+[16:10:25.654] Pantalla A solicita mensaje-1795878622624000-7
+[16:10:25.654] Solicitando recurso: mensaje-1795878622624000-7
+[16:10:25.654] Pantalla B solicita mensaje-1795878622624000-7
+[16:10:25.654] Solicitando recurso: mensaje-1795878622624000-7
+[16:10:26.088] Pantalla A solicita mensaje-1795878622624000-8
+[16:10:26.088] Solicitando recurso: mensaje-1795878622624000-8
+[16:10:26.089] Pantalla B solicita mensaje-1795878622624000-8
+[16:10:26.089] Solicitando recurso: mensaje-1795878622624000-8
+[16:10:26.515] Pantalla A solicita mensaje-1795878622624000-9
+[16:10:26.515] Solicitando recurso: mensaje-1795878622624000-9
+[16:10:26.515] Pantalla B solicita mensaje-1795878622624000-9
+[16:10:26.516] Solicitando recurso: mensaje-1795878622624000-9
+[16:10:26.948] Pantalla A solicita mensaje-1795878622624000-10
+[16:10:26.948] Solicitando recurso: mensaje-1795878622624000-10
+[16:10:26.949] Pantalla B solicita mensaje-1795878622624000-10
+[16:10:26.949] Solicitando recurso: mensaje-1795878622624000-10
+[16:10:27.382] Pantalla A solicita mensaje-1795878622624000-11
+[16:10:27.382] Solicitando recurso: mensaje-1795878622624000-11
+[16:10:27.382] Pantalla B solicita mensaje-1795878622624000-11
+[16:10:27.383] Solicitando recurso: mensaje-1795878622624000-11
+[16:10:27.815] Pantalla A solicita mensaje-1795878622624000-12
+[16:10:27.815] Solicitando recurso: mensaje-1795878622624000-12
+[16:10:27.816] Pantalla B solicita mensaje-1795878622624000-12
+[16:10:27.816] Solicitando recurso: mensaje-1795878622624000-12
+[16:10:28.244] Pantalla A solicita mensaje-1795878622624000-13
+[16:10:28.244] Solicitando recurso: mensaje-1795878622624000-13
+[16:10:28.245] Pantalla B solicita mensaje-1795878622624000-13
+[16:10:28.245] Solicitando recurso: mensaje-1795878622624000-13
+[16:10:28.675] Pantalla A solicita mensaje-1795878622624000-14
+[16:10:28.675] Solicitando recurso: mensaje-1795878622624000-14
+[16:10:28.676] Pantalla B solicita mensaje-1795878622624000-14
+[16:10:28.676] Solicitando recurso: mensaje-1795878622624000-14
+[16:10:29.107] Pantalla A solicita mensaje-1795878622624000-15
+[16:10:29.107] Solicitando recurso: mensaje-1795878622624000-15
+[16:10:29.108] Pantalla B solicita mensaje-1795878622624000-15
+[16:10:29.108] Solicitando recurso: mensaje-1795878622624000-15
+[16:10:29.539] Pantalla A solicita mensaje-1795878622624000-16
+[16:10:29.539] Solicitando recurso: mensaje-1795878622624000-16
+[16:10:29.539] Pantalla B solicita mensaje-1795878622624000-16
+[16:10:29.539] Solicitando recurso: mensaje-1795878622624000-16
+[16:10:29.971] Pantalla A solicita mensaje-1795878622624000-17
+[16:10:29.971] Solicitando recurso: mensaje-1795878622624000-17
+[16:10:29.972] Pantalla B solicita mensaje-1795878622624000-17
+[16:10:29.972] Solicitando recurso: mensaje-1795878622624000-17
+[16:10:30.404] Pantalla A solicita mensaje-1795878622624000-18
+[16:10:30.404] Solicitando recurso: mensaje-1795878622624000-18
+[16:10:30.405] Pantalla B solicita mensaje-1795878622624000-18
+[16:10:30.405] Solicitando recurso: mensaje-1795878622624000-18
+[16:10:30.837] Pantalla A solicita mensaje-1795878622624000-19
+[16:10:30.837] Solicitando recurso: mensaje-1795878622624000-19
+[16:10:30.838] Pantalla B solicita mensaje-1795878622624000-19
+[16:10:30.838] Solicitando recurso: mensaje-1795878622624000-19
+[16:10:31.275] Pantalla A solicita mensaje-1795878622624000-20
+[16:10:31.275] Solicitando recurso: mensaje-1795878622624000-20
+[16:10:31.276] Pantalla B solicita mensaje-1795878622624000-20
+[16:10:31.276] Solicitando recurso: mensaje-1795878622624000-20
+[16:10:31.709] Pantalla A solicita mensaje-1795878622624000-21
+[16:10:31.710] Solicitando recurso: mensaje-1795878622624000-21
+[16:10:31.710] Pantalla B solicita mensaje-1795878622624000-21
+[16:10:31.710] Solicitando recurso: mensaje-1795878622624000-21
+[16:10:32.143] Pantalla A solicita mensaje-1795878622624000-22
+[16:10:32.143] Solicitando recurso: mensaje-1795878622624000-22
+[16:10:32.143] Pantalla B solicita mensaje-1795878622624000-22
+[16:10:32.144] Solicitando recurso: mensaje-1795878622624000-22
+[16:10:32.574] Pantalla A solicita mensaje-1795878622624000-23
+[16:10:32.574] Solicitando recurso: mensaje-1795878622624000-23
+[16:10:32.575] Pantalla B solicita mensaje-1795878622624000-23
+[16:10:32.575] Solicitando recurso: mensaje-1795878622624000-23
+[16:10:33.008] Pantalla A solicita mensaje-1795878622624000-24
+[16:10:33.008] Solicitando recurso: mensaje-1795878622624000-24
+[16:10:33.009] Pantalla B solicita mensaje-1795878622624000-24
+[16:10:33.009] Solicitando recurso: mensaje-1795878622624000-24
+[16:10:33.441] Pantalla A solicita mensaje-1795878622624000-25
+[16:10:33.442] Solicitando recurso: mensaje-1795878622624000-25
+[16:10:33.442] Pantalla B solicita mensaje-1795878622624000-25
+[16:10:33.442] Solicitando recurso: mensaje-1795878622624000-25
+[16:10:33.875] Pantalla A solicita mensaje-1795878622624000-26
+[16:10:33.875] Solicitando recurso: mensaje-1795878622624000-26
+[16:10:33.875] Pantalla B solicita mensaje-1795878622624000-26
+[16:10:33.876] Solicitando recurso: mensaje-1795878622624000-26
+[16:10:34.310] Pantalla A solicita mensaje-1795878622624000-27
+[16:10:34.311] Solicitando recurso: mensaje-1795878622624000-27
+[16:10:34.311] Pantalla B solicita mensaje-1795878622624000-27
+[16:10:34.311] Solicitando recurso: mensaje-1795878622624000-27
+[16:10:34.747] Pantalla A solicita mensaje-1795878622624000-28
+[16:10:34.747] Solicitando recurso: mensaje-1795878622624000-28
+[16:10:34.748] Pantalla B solicita mensaje-1795878622624000-28
+[16:10:34.748] Solicitando recurso: mensaje-1795878622624000-28
+[16:10:35.178] Pantalla A solicita mensaje-1795878622624000-29
+[16:10:35.179] Solicitando recurso: mensaje-1795878622624000-29
+[16:10:35.179] Pantalla B solicita mensaje-1795878622624000-29
+[16:10:35.179] Solicitando recurso: mensaje-1795878622624000-29
+[16:10:35.614] Pantalla A solicita mensaje-1795878622624000-30
+[16:10:35.615] Solicitando recurso: mensaje-1795878622624000-30
+[16:10:35.615] Pantalla B solicita mensaje-1795878622624000-30
+[16:10:35.615] Solicitando recurso: mensaje-1795878622624000-30
+[16:10:36.046] Pantalla A solicita mensaje-1795878622624000-31
+[16:10:36.046] Solicitando recurso: mensaje-1795878622624000-31
+[16:10:36.046] Pantalla B solicita mensaje-1795878622624000-31
+[16:10:36.047] Solicitando recurso: mensaje-1795878622624000-31
+[16:10:36.465] Pantalla A solicita mensaje-1795878622624000-32
+[16:10:36.466] Solicitando recurso: mensaje-1795878622624000-32
+[16:10:36.466] Pantalla B solicita mensaje-1795878622624000-32
+[16:10:36.466] Solicitando recurso: mensaje-1795878622624000-32
+[16:10:36.899] Pantalla A solicita mensaje-1795878622624000-33
+[16:10:36.899] Solicitando recurso: mensaje-1795878622624000-33
+[16:10:36.900] Pantalla B solicita mensaje-1795878622624000-33
+[16:10:36.900] Solicitando recurso: mensaje-1795878622624000-33
+[16:10:37.322] Pantalla A solicita mensaje-1795878622624000-34
+[16:10:37.322] Solicitando recurso: mensaje-1795878622624000-34
+[16:10:37.322] Pantalla B solicita mensaje-1795878622624000-34
+[16:10:37.322] Solicitando recurso: mensaje-1795878622624000-34
+[16:10:37.758] Pantalla A solicita mensaje-1795878622624000-35
+[16:10:37.758] Solicitando recurso: mensaje-1795878622624000-35
+[16:10:37.759] Pantalla B solicita mensaje-1795878622624000-35
+[16:10:37.759] Solicitando recurso: mensaje-1795878622624000-35
+[16:10:38.194] Pantalla A solicita mensaje-1795878622624000-36
+[16:10:38.195] Solicitando recurso: mensaje-1795878622624000-36
+[16:10:38.195] Pantalla B solicita mensaje-1795878622624000-36
+[16:10:38.195] Solicitando recurso: mensaje-1795878622624000-36
+[16:10:38.616] Pantalla A solicita mensaje-1795878622624000-37
+[16:10:38.616] Solicitando recurso: mensaje-1795878622624000-37
+[16:10:38.617] Pantalla B solicita mensaje-1795878622624000-37
+[16:10:38.617] Solicitando recurso: mensaje-1795878622624000-37
+[16:10:39.037] Pantalla A solicita mensaje-1795878622624000-38
+[16:10:39.038] Solicitando recurso: mensaje-1795878622624000-38
+[16:10:39.038] Pantalla B solicita mensaje-1795878622624000-38
+[16:10:39.038] Solicitando recurso: mensaje-1795878622624000-38
+[16:10:39.472] Pantalla A solicita mensaje-1795878622624000-39
+[16:10:39.472] Solicitando recurso: mensaje-1795878622624000-39
+[16:10:39.473] Pantalla B solicita mensaje-1795878622624000-39
+[16:10:39.473] Solicitando recurso: mensaje-1795878622624000-39
+[16:10:39.908] Pantalla A solicita mensaje-1795878622624000-40
+[16:10:39.908] Solicitando recurso: mensaje-1795878622624000-40
+[16:10:39.908] Pantalla B solicita mensaje-1795878622624000-40
+[16:10:39.909] Solicitando recurso: mensaje-1795878622624000-40
+[16:10:40.343] Pantalla A solicita mensaje-1795878622624000-41
+[16:10:40.344] Solicitando recurso: mensaje-1795878622624000-41
+[16:10:40.344] Pantalla B solicita mensaje-1795878622624000-41
+[16:10:40.344] Solicitando recurso: mensaje-1795878622624000-41
+[16:10:40.781] Pantalla A solicita mensaje-1795878622624000-42
+[16:10:40.781] Solicitando recurso: mensaje-1795878622624000-42
+[16:10:40.781] Pantalla B solicita mensaje-1795878622624000-42
+[16:10:40.781] Solicitando recurso: mensaje-1795878622624000-42
+[16:10:41.200] Pantalla A solicita mensaje-1795878622624000-43
+[16:10:41.201] Solicitando recurso: mensaje-1795878622624000-43
+[16:10:41.201] Pantalla B solicita mensaje-1795878622624000-43
+[16:10:41.201] Solicitando recurso: mensaje-1795878622624000-43
+[16:10:41.634] Pantalla A solicita mensaje-1795878622624000-44
+[16:10:41.635] Solicitando recurso: mensaje-1795878622624000-44
+[16:10:41.635] Pantalla B solicita mensaje-1795878622624000-44
+[16:10:41.635] Solicitando recurso: mensaje-1795878622624000-44
+[16:10:42.054] Pantalla A solicita mensaje-1795878622624000-45
+[16:10:42.055] Solicitando recurso: mensaje-1795878622624000-45
+[16:10:42.055] Pantalla B solicita mensaje-1795878622624000-45
+[16:10:42.055] Solicitando recurso: mensaje-1795878622624000-45
+[16:10:42.490] Pantalla A solicita mensaje-1795878622624000-46
+[16:10:42.491] Solicitando recurso: mensaje-1795878622624000-46
+[16:10:42.491] Pantalla B solicita mensaje-1795878622624000-46
+[16:10:42.491] Solicitando recurso: mensaje-1795878622624000-46
+[16:10:42.910] Pantalla A solicita mensaje-1795878622624000-47
+[16:10:42.910] Solicitando recurso: mensaje-1795878622624000-47
+[16:10:42.911] Pantalla B solicita mensaje-1795878622624000-47
+[16:10:42.911] Solicitando recurso: mensaje-1795878622624000-47
+[16:10:43.343] Pantalla A solicita mensaje-1795878622624000-48
+[16:10:43.343] Solicitando recurso: mensaje-1795878622624000-48
+[16:10:43.344] Pantalla B solicita mensaje-1795878622624000-48
+[16:10:43.344] Solicitando recurso: mensaje-1795878622624000-48
+[16:10:43.779] Pantalla A solicita mensaje-1795878622624000-49
+[16:10:43.780] Solicitando recurso: mensaje-1795878622624000-49
+[16:10:43.780] Pantalla B solicita mensaje-1795878622624000-49
+[16:10:43.780] Solicitando recurso: mensaje-1795878622624000-49
+[16:10:44.199] Pantalla A solicita mensaje-1795878622624000-50
+[16:10:44.200] Solicitando recurso: mensaje-1795878622624000-50
+[16:10:44.200] Pantalla B solicita mensaje-1795878622624000-50
+[16:10:44.200] Solicitando recurso: mensaje-1795878622624000-50
+[16:10:44.634] Pantalla A solicita mensaje-1795878622624000-51
+[16:10:44.634] Solicitando recurso: mensaje-1795878622624000-51
+[16:10:44.635] Pantalla B solicita mensaje-1795878622624000-51
+[16:10:44.635] Solicitando recurso: mensaje-1795878622624000-51
+[16:10:45.058] Pantalla A solicita mensaje-1795878622624000-52
+[16:10:45.058] Solicitando recurso: mensaje-1795878622624000-52
+[16:10:45.058] Pantalla B solicita mensaje-1795878622624000-52
+[16:10:45.058] Solicitando recurso: mensaje-1795878622624000-52
+[16:10:45.492] Pantalla A solicita mensaje-1795878622624000-53
+[16:10:45.493] Solicitando recurso: mensaje-1795878622624000-53
+[16:10:45.493] Pantalla B solicita mensaje-1795878622624000-53
+[16:10:45.493] Solicitando recurso: mensaje-1795878622624000-53
+[16:10:45.914] Pantalla A solicita mensaje-1795878622624000-54
+[16:10:45.914] Solicitando recurso: mensaje-1795878622624000-54
+[16:10:45.914] Pantalla B solicita mensaje-1795878622624000-54
+[16:10:45.914] Solicitando recurso: mensaje-1795878622624000-54
+[16:10:46.349] Pantalla A solicita mensaje-1795878622624000-55
+[16:10:46.350] Solicitando recurso: mensaje-1795878622624000-55
+[16:10:46.350] Pantalla B solicita mensaje-1795878622624000-55
+[16:10:46.350] Solicitando recurso: mensaje-1795878622624000-55
+[16:10:46.780] Pantalla A solicita mensaje-1795878622624000-56
+[16:10:46.781] Solicitando recurso: mensaje-1795878622624000-56
+[16:10:46.781] Pantalla B solicita mensaje-1795878622624000-56
+[16:10:46.781] Solicitando recurso: mensaje-1795878622624000-56
+[16:10:47.200] Pantalla A solicita mensaje-1795878622624000-57
+[16:10:47.201] Solicitando recurso: mensaje-1795878622624000-57
+[16:10:47.201] Pantalla B solicita mensaje-1795878622624000-57
+[16:10:47.201] Solicitando recurso: mensaje-1795878622624000-57
+[16:10:47.619] Pantalla A solicita mensaje-1795878622624000-58
+[16:10:47.619] Solicitando recurso: mensaje-1795878622624000-58
+[16:10:47.619] Pantalla B solicita mensaje-1795878622624000-58
+[16:10:47.619] Solicitando recurso: mensaje-1795878622624000-58
+[16:10:48.057] Pantalla A solicita mensaje-1795878622624000-59
+[16:10:48.058] Solicitando recurso: mensaje-1795878622624000-59
+[16:10:48.058] Pantalla B solicita mensaje-1795878622624000-59
+[16:10:48.058] Solicitando recurso: mensaje-1795878622624000-59
+[16:10:48.489] Pantalla A solicita mensaje-1795878622624000-60
+[16:10:48.490] Solicitando recurso: mensaje-1795878622624000-60
+[16:10:48.490] Pantalla B solicita mensaje-1795878622624000-60
+[16:10:48.490] Solicitando recurso: mensaje-1795878622624000-60
+[16:10:48.924] Pantalla A solicita mensaje-1795878622624000-61
+[16:10:48.924] Solicitando recurso: mensaje-1795878622624000-61
+[16:10:48.924] Pantalla B solicita mensaje-1795878622624000-61
+[16:10:48.925] Solicitando recurso: mensaje-1795878622624000-61
+[16:10:49.356] Pantalla A solicita mensaje-1795878622624000-62
+[16:10:49.356] Solicitando recurso: mensaje-1795878622624000-62
+[16:10:49.356] Pantalla B solicita mensaje-1795878622624000-62
+[16:10:49.356] Solicitando recurso: mensaje-1795878622624000-62
+[16:10:49.789] Pantalla A solicita mensaje-1795878622624000-63
+[16:10:49.790] Solicitando recurso: mensaje-1795878622624000-63
+[16:10:49.790] Pantalla B solicita mensaje-1795878622624000-63
+[16:10:49.790] Solicitando recurso: mensaje-1795878622624000-63
+[16:10:50.226] Pantalla A solicita mensaje-1795878622624000-64
+[16:10:50.227] Solicitando recurso: mensaje-1795878622624000-64
+[16:10:50.227] Pantalla B solicita mensaje-1795878622624000-64
+[16:10:50.227] Solicitando recurso: mensaje-1795878622624000-64
+[16:10:50.658] Pantalla A solicita mensaje-1795878622624000-65
+[16:10:50.658] Solicitando recurso: mensaje-1795878622624000-65
+[16:10:50.658] Pantalla B solicita mensaje-1795878622624000-65
+[16:10:50.658] Solicitando recurso: mensaje-1795878622624000-65
+[16:10:51.089] Pantalla A solicita mensaje-1795878622624000-66
+[16:10:51.089] Solicitando recurso: mensaje-1795878622624000-66
+[16:10:51.090] Pantalla B solicita mensaje-1795878622624000-66
+[16:10:51.090] Solicitando recurso: mensaje-1795878622624000-66
+[16:10:51.519] Pantalla A solicita mensaje-1795878622624000-67
+[16:10:51.519] Solicitando recurso: mensaje-1795878622624000-67
+[16:10:51.519] Pantalla B solicita mensaje-1795878622624000-67
+[16:10:51.519] Solicitando recurso: mensaje-1795878622624000-67
+[16:10:51.951] Pantalla A solicita mensaje-1795878622624000-68
+[16:10:51.951] Solicitando recurso: mensaje-1795878622624000-68
+[16:10:51.951] Pantalla B solicita mensaje-1795878622624000-68
+[16:10:51.951] Solicitando recurso: mensaje-1795878622624000-68
+[16:10:52.371] Pantalla A solicita mensaje-1795878622624000-69
+[16:10:52.371] Solicitando recurso: mensaje-1795878622624000-69
+[16:10:52.371] Pantalla B solicita mensaje-1795878622624000-69
+[16:10:52.371] Solicitando recurso: mensaje-1795878622624000-69
+[16:10:52.803] Pantalla A solicita mensaje-1795878622624000-70
+[16:10:52.804] Solicitando recurso: mensaje-1795878622624000-70
+[16:10:52.804] Pantalla B solicita mensaje-1795878622624000-70
+[16:10:52.804] Solicitando recurso: mensaje-1795878622624000-70
+[16:10:53.236] Pantalla A solicita mensaje-1795878622624000-71
+[16:10:53.237] Solicitando recurso: mensaje-1795878622624000-71
+[16:10:53.237] Pantalla B solicita mensaje-1795878622624000-71
+[16:10:53.237] Solicitando recurso: mensaje-1795878622624000-71
+[16:10:53.666] Pantalla A solicita mensaje-1795878622624000-72
+[16:10:53.666] Solicitando recurso: mensaje-1795878622624000-72
+[16:10:53.666] Pantalla B solicita mensaje-1795878622624000-72
+[16:10:53.667] Solicitando recurso: mensaje-1795878622624000-72
+[16:10:54.098] Pantalla A solicita mensaje-1795878622624000-73
+[16:10:54.099] Solicitando recurso: mensaje-1795878622624000-73
+[16:10:54.099] Pantalla B solicita mensaje-1795878622624000-73
+[16:10:54.099] Solicitando recurso: mensaje-1795878622624000-73
+[16:10:54.534] Pantalla A solicita mensaje-1795878622624000-74
+[16:10:54.534] Solicitando recurso: mensaje-1795878622624000-74
+[16:10:54.535] Pantalla B solicita mensaje-1795878622624000-74
+[16:10:54.535] Solicitando recurso: mensaje-1795878622624000-74
+[16:10:54.965] Pantalla A solicita mensaje-1795878622624000-75
+[16:10:54.965] Solicitando recurso: mensaje-1795878622624000-75
+[16:10:54.965] Pantalla B solicita mensaje-1795878622624000-75
+[16:10:54.966] Solicitando recurso: mensaje-1795878622624000-75
+[16:10:55.394] Pantalla A solicita mensaje-1795878622624000-76
+[16:10:55.394] Solicitando recurso: mensaje-1795878622624000-76
+[16:10:55.394] Pantalla B solicita mensaje-1795878622624000-76
+[16:10:55.394] Solicitando recurso: mensaje-1795878622624000-76
+[16:10:55.819] Pantalla A solicita mensaje-1795878622624000-77
+[16:10:55.820] Solicitando recurso: mensaje-1795878622624000-77
+[16:10:55.820] Pantalla B solicita mensaje-1795878622624000-77
+[16:10:55.820] Solicitando recurso: mensaje-1795878622624000-77
+[16:10:56.251] Pantalla A solicita mensaje-1795878622624000-78
+[16:10:56.252] Solicitando recurso: mensaje-1795878622624000-78
+[16:10:56.252] Pantalla B solicita mensaje-1795878622624000-78
+[16:10:56.252] Solicitando recurso: mensaje-1795878622624000-78
+[16:10:56.685] Pantalla A solicita mensaje-1795878622624000-79
+[16:10:56.686] Solicitando recurso: mensaje-1795878622624000-79
+[16:10:56.686] Pantalla B solicita mensaje-1795878622624000-79
+[16:10:56.686] Solicitando recurso: mensaje-1795878622624000-79
+[16:10:57.117] Pantalla A solicita mensaje-1795878622624000-80
+[16:10:57.117] Solicitando recurso: mensaje-1795878622624000-80
+[16:10:57.118] Pantalla B solicita mensaje-1795878622624000-80
+[16:10:57.118] Solicitando recurso: mensaje-1795878622624000-80
+[16:10:57.548] Pantalla A solicita mensaje-1795878622624000-81
+[16:10:57.548] Solicitando recurso: mensaje-1795878622624000-81
+[16:10:57.548] Pantalla B solicita mensaje-1795878622624000-81
+[16:10:57.548] Solicitando recurso: mensaje-1795878622624000-81
+[16:10:57.976] Pantalla A solicita mensaje-1795878622624000-82
+[16:10:57.976] Solicitando recurso: mensaje-1795878622624000-82
+[16:10:57.976] Pantalla B solicita mensaje-1795878622624000-82
+[16:10:57.977] Solicitando recurso: mensaje-1795878622624000-82
+[16:10:58.411] Pantalla A solicita mensaje-1795878622624000-83
+[16:10:58.411] Solicitando recurso: mensaje-1795878622624000-83
+[16:10:58.411] Pantalla B solicita mensaje-1795878622624000-83
+[16:10:58.412] Solicitando recurso: mensaje-1795878622624000-83
+[16:10:58.842] Pantalla A solicita mensaje-1795878622624000-84
+[16:10:58.842] Solicitando recurso: mensaje-1795878622624000-84
+[16:10:58.842] Pantalla B solicita mensaje-1795878622624000-84
+[16:10:58.843] Solicitando recurso: mensaje-1795878622624000-84
+[16:10:59.270] Pantalla A solicita mensaje-1795878622624000-85
+[16:10:59.270] Solicitando recurso: mensaje-1795878622624000-85
+[16:10:59.271] Pantalla B solicita mensaje-1795878622624000-85
+[16:10:59.271] Solicitando recurso: mensaje-1795878622624000-85
+[16:10:59.700] Pantalla A solicita mensaje-1795878622624000-86
+[16:10:59.700] Solicitando recurso: mensaje-1795878622624000-86
+[16:10:59.700] Pantalla B solicita mensaje-1795878622624000-86
+[16:10:59.701] Solicitando recurso: mensaje-1795878622624000-86
+[16:11:00.127] Pantalla A solicita mensaje-1795878622624000-87
+[16:11:00.127] Solicitando recurso: mensaje-1795878622624000-87
+[16:11:00.128] Pantalla B solicita mensaje-1795878622624000-87
+[16:11:00.128] Solicitando recurso: mensaje-1795878622624000-87
+[16:11:00.563] Pantalla A solicita mensaje-1795878622624000-88
+[16:11:00.563] Solicitando recurso: mensaje-1795878622624000-88
+[16:11:00.563] Pantalla B solicita mensaje-1795878622624000-88
+[16:11:00.563] Solicitando recurso: mensaje-1795878622624000-88
+[16:11:00.993] Pantalla A solicita mensaje-1795878622624000-89
+[16:11:00.993] Solicitando recurso: mensaje-1795878622624000-89
+[16:11:00.993] Pantalla B solicita mensaje-1795878622624000-89
+[16:11:00.994] Solicitando recurso: mensaje-1795878622624000-89
+[16:11:01.425] Pantalla A solicita mensaje-1795878622624000-90
+[16:11:01.426] Solicitando recurso: mensaje-1795878622624000-90
+[16:11:01.426] Pantalla B solicita mensaje-1795878622624000-90
+[16:11:01.426] Solicitando recurso: mensaje-1795878622624000-90
+[16:11:01.856] Pantalla A solicita mensaje-1795878622624000-91
+[16:11:01.857] Solicitando recurso: mensaje-1795878622624000-91
+[16:11:01.857] Pantalla B solicita mensaje-1795878622624000-91
+[16:11:01.857] Solicitando recurso: mensaje-1795878622624000-91
+[16:11:02.286] Pantalla A solicita mensaje-1795878622624000-92
+[16:11:02.286] Solicitando recurso: mensaje-1795878622624000-92
+[16:11:02.287] Pantalla B solicita mensaje-1795878622624000-92
+[16:11:02.287] Solicitando recurso: mensaje-1795878622624000-92
+[16:11:02.717] Pantalla A solicita mensaje-1795878622624000-93
+[16:11:02.717] Solicitando recurso: mensaje-1795878622624000-93
+[16:11:02.718] Pantalla B solicita mensaje-1795878622624000-93
+[16:11:02.718] Solicitando recurso: mensaje-1795878622624000-93
+[16:11:03.148] Pantalla A solicita mensaje-1795878622624000-94
+[16:11:03.149] Solicitando recurso: mensaje-1795878622624000-94
+[16:11:03.149] Pantalla B solicita mensaje-1795878622624000-94
+[16:11:03.149] Solicitando recurso: mensaje-1795878622624000-94
+[16:11:03.579] Pantalla A solicita mensaje-1795878622624000-95
+[16:11:03.579] Solicitando recurso: mensaje-1795878622624000-95
+[16:11:03.580] Pantalla B solicita mensaje-1795878622624000-95
+[16:11:03.580] Solicitando recurso: mensaje-1795878622624000-95
+[16:11:04.011] Pantalla A solicita mensaje-1795878622624000-96
+[16:11:04.011] Solicitando recurso: mensaje-1795878622624000-96
+[16:11:04.012] Pantalla B solicita mensaje-1795878622624000-96
+[16:11:04.012] Solicitando recurso: mensaje-1795878622624000-96
+[16:11:04.447] Pantalla A solicita mensaje-1795878622624000-97
+[16:11:04.447] Solicitando recurso: mensaje-1795878622624000-97
+[16:11:04.447] Pantalla B solicita mensaje-1795878622624000-97
+[16:11:04.447] Solicitando recurso: mensaje-1795878622624000-97
+[16:11:04.884] Pantalla A solicita mensaje-1795878622624000-98
+[16:11:04.885] Solicitando recurso: mensaje-1795878622624000-98
+[16:11:04.885] Pantalla B solicita mensaje-1795878622624000-98
+[16:11:04.885] Solicitando recurso: mensaje-1795878622624000-98
+[16:11:05.317] Pantalla A solicita mensaje-1795878622624000-99
+[16:11:05.318] Solicitando recurso: mensaje-1795878622624000-99
+[16:11:05.318] Pantalla B solicita mensaje-1795878622624000-99
+[16:11:05.318] Solicitando recurso: mensaje-1795878622624000-99
+[16:11:05.749] RESULTADO SIN PROTECCION
+[16:11:05.749] Ejecuciones: 100
+Total de llamadas: 200
+Duplicadas: 100
+Recursos diferentes: 100

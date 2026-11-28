@@ -190,6 +190,28 @@ Mi principal duda era cómo compartir una petición que todavía no había termi
 
 La implementación de la protección recibió asistencia directa de ChatGPT.
 
+### Revisión de la implementación del bloque 3
+
+Después de realizar la primera implementación, volví a trabajar en el código de la protección contra peticiones duplicadas con ayuda de ChatGPT.
+
+Le pedí que me guiara paso a paso mediante preguntas y pequeños ejercicios para entender cómo utilizar el mapa, guardar los Future de las peticiones y eliminar las entradas mediante try-finally.
+
+A partir de estas explicaciones preparé otra versión del método, cambiando la forma de comprobar si existe una descarga activa para un determinado recurso.
+
+La implementación no ha sido realizada completamente sin ayuda de IA, ya que ChatGPT me proporcionó código en la primera versión y posteriormente me orientó durante el proceso de aprendizaje y revisión.
+
+Esta revisión me ha servido para entender mejor el código y poder explicar su funcionamiento durante la defensa de la actividad.
+
+Una vez hechos los cambios, ejecuté flutter analyze y comprobé que no había errores. También repetí las 100 pruebas en Chrome con y sin protección.
+
+Los resultados fueron:
+
+Sin protección: 200 llamadas, 100 recursos únicos y 100 peticiones duplicadas.
+
+Con protección: 100 llamadas, 100 recursos únicos y 0 peticiones duplicadas.
+
+Guardé las nuevas trazas y realicé los recuentos mediante PowerShell. También conservé las pruebas anteriores realizadas en Android.
+
 ### Bloque 4 — Lo del usuario primero
 
 **Herramientas:** Claude y ChatGPT.

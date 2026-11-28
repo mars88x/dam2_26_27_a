@@ -1,24 +1,30 @@
 import 'package:http/http.dart' as http;
-
 import 'api_pruebas.dart';
 import 'traza.dart';
 
 class RecursosService {
-  final Map<String, Future<http.Response>> _enCurso = {};
+  // Mapa para anotar las descargas activas por su id
+  final Map<String, Future<http.Response>> _descargasActivas = {};
 
   Future<http.Response> pedirRecurso(String id) async {
-    if (_enCurso.containsKey(id)) {
+    // Busca si ya hay una descarga abierta para este id
+    var tarea = _descargasActivas[id];
+
+    if (tarea != null) {
       Traza.anota('Reutilizando peticion: $id');
-      return _enCurso[id]!;
+      return tarea;
     }
 
-    final peticion = descargar(id);
-    _enCurso[id] = peticion;
+    // Si es null crea la descarga nueva y la apunta en el mapa
+    tarea = descargar(id);
+    _descargasActivas[id] = tarea;
 
+    // Espera a que termine y la quitamos del mapa al acabar bien o con error
     try {
-      return await peticion;
+      final respuesta = await tarea;
+      return respuesta;
     } finally {
-      _enCurso.remove(id);
+      _descargasActivas.remove(id);
     }
   }
 
