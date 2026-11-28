@@ -1,0 +1,72 @@
+[14:27:09.214] --- ESCENARIO 2: el usuario no para de pedir (K=1, adelantos máx=3) ---
+[14:27:09.214] U1 (usuario) EN COLA [esperando: usuario=1, fondo=0]
+[14:27:09.214] U1 (usuario) EMPIEZA, esperó 0 ms
+[14:27:09.216] F1 (fondo) EN COLA [esperando: usuario=0, fondo=1]
+[14:27:09.216] F2 (fondo) EN COLA [esperando: usuario=0, fondo=2]
+[14:27:09.368] U2 (usuario) EN COLA [esperando: usuario=1, fondo=2]
+[14:27:09.518] U3 (usuario) EN COLA [esperando: usuario=2, fondo=2]
+[14:27:09.668] U4 (usuario) EN COLA [esperando: usuario=3, fondo=2]
+[14:27:09.736] U1 TERMINA, en total 522 ms
+[14:27:09.738] U2 (usuario) EMPIEZA, esperó 369 ms
+[14:27:09.821] U5 (usuario) EN COLA [esperando: usuario=3, fondo=2]
+[14:27:09.967] U6 (usuario) EN COLA [esperando: usuario=4, fondo=2]
+[14:27:10.120] U7 (usuario) EN COLA [esperando: usuario=5, fondo=2]
+[14:27:10.248] U2 TERMINA, en total 879 ms
+[14:27:10.249] U3 (usuario) EMPIEZA, esperó 730 ms
+[14:27:10.270] U8 (usuario) EN COLA [esperando: usuario=5, fondo=2]
+[14:27:10.417] U9 (usuario) EN COLA [esperando: usuario=6, fondo=2]
+[14:27:10.568] U10 (usuario) EN COLA [esperando: usuario=7, fondo=2]
+[14:27:10.720] U11 (usuario) EN COLA [esperando: usuario=8, fondo=2]
+[14:27:10.762] U3 TERMINA, en total 1244 ms
+[14:27:10.764] U4 (usuario) EMPIEZA, esperó 1095 ms
+[14:27:10.868] U12 (usuario) EN COLA [esperando: usuario=8, fondo=2]
+[14:27:11.019] U13 (usuario) EN COLA [esperando: usuario=9, fondo=2]
+[14:27:11.168] U14 (usuario) EN COLA [esperando: usuario=10, fondo=2]
+[14:27:11.271] U4 TERMINA, en total 1602 ms
+[14:27:11.272] F1 (fondo) EMPIEZA, esperó 2056 ms
+[14:27:11.317] U15 (usuario) EN COLA [esperando: usuario=11, fondo=1]
+[14:27:11.467] U16 (usuario) EN COLA [esperando: usuario=12, fondo=1]
+[14:27:11.618] U17 (usuario) EN COLA [esperando: usuario=13, fondo=1]
+[14:27:11.768] U18 (usuario) EN COLA [esperando: usuario=14, fondo=1]
+[14:27:11.781] F1 TERMINA, en total 2564 ms
+[14:27:11.783] U5 (usuario) EMPIEZA, esperó 1962 ms
+[14:27:11.918] U19 (usuario) EN COLA [esperando: usuario=14, fondo=1]
+[14:27:12.067] U20 (usuario) EN COLA [esperando: usuario=15, fondo=1]
+[14:27:12.219] U21 (usuario) EN COLA [esperando: usuario=16, fondo=1]
+[14:27:12.219] (el usuario deja de pedir)
+[14:27:12.289] U5 TERMINA, en total 2468 ms
+[14:27:12.292] U6 (usuario) EMPIEZA, esperó 2324 ms
+[14:27:12.799] U6 TERMINA, en total 2831 ms
+[14:27:12.802] U7 (usuario) EMPIEZA, esperó 2682 ms
+[14:27:13.313] U7 TERMINA, en total 3193 ms
+[14:27:13.316] F2 (fondo) EMPIEZA, esperó 4100 ms
+[14:27:13.641] F2 TERMINA, en total 4425 ms
+[14:27:13.643] U8 (usuario) EMPIEZA, esperó 3372 ms
+[14:27:14.149] U8 TERMINA, en total 3879 ms
+[14:27:14.151] U9 (usuario) EMPIEZA, esperó 3733 ms
+[14:27:14.664] U9 TERMINA, en total 4247 ms
+[14:27:14.667] U10 (usuario) EMPIEZA, esperó 4099 ms
+[14:27:15.176] U10 TERMINA, en total 4608 ms
+[14:27:15.178] U11 (usuario) EMPIEZA, esperó 4458 ms
+[14:27:15.690] U11 TERMINA, en total 4970 ms
+[14:27:15.691] U12 (usuario) EMPIEZA, esperó 4822 ms
+[14:27:16.203] U12 TERMINA, en total 5334 ms
+[14:27:16.206] U13 (usuario) EMPIEZA, esperó 5187 ms
+[14:27:16.714] U13 TERMINA, en total 5695 ms
+[14:27:16.716] U14 (usuario) EMPIEZA, esperó 5548 ms
+[14:27:17.228] U14 TERMINA, en total 6059 ms
+[14:27:17.230] U15 (usuario) EMPIEZA, esperó 5912 ms
+[14:27:17.741] U15 TERMINA, en total 6423 ms
+[14:27:17.743] U16 (usuario) EMPIEZA, esperó 6275 ms
+[14:27:18.256] U16 TERMINA, en total 6788 ms
+[14:27:18.257] U17 (usuario) EMPIEZA, esperó 6638 ms
+[14:27:18.765] U17 TERMINA, en total 7147 ms
+[14:27:18.769] U18 (usuario) EMPIEZA, esperó 7001 ms
+[14:27:19.282] U18 TERMINA, en total 7514 ms
+[14:27:19.283] U19 (usuario) EMPIEZA, esperó 7365 ms
+[14:27:19.789] U19 TERMINA, en total 7871 ms
+[14:27:19.791] U20 (usuario) EMPIEZA, esperó 7723 ms
+[14:27:20.304] U20 TERMINA, en total 8236 ms
+[14:27:20.307] U21 (usuario) EMPIEZA, esperó 8088 ms
+[14:27:20.818] U21 TERMINA, en total 8600 ms
+[14:27:20.819] --- FIN ESCENARIO 2 ---

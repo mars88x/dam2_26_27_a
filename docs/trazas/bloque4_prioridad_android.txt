@@ -1,0 +1,26 @@
+[14:23:33.861] --- ESCENARIO 1: el usuario adelanta al fondo (K=1, adelantos máx=3) ---
+[14:23:33.872] F1 (fondo) EN COLA [esperando: usuario=0, fondo=1]
+[14:23:33.876] F1 (fondo) EMPIEZA, esperó 3 ms
+[14:23:33.887] F2 (fondo) EN COLA [esperando: usuario=0, fondo=1]
+[14:23:33.888] F3 (fondo) EN COLA [esperando: usuario=0, fondo=2]
+[14:23:33.888] F4 (fondo) EN COLA [esperando: usuario=0, fondo=3]
+[14:23:33.888] F5 (fondo) EN COLA [esperando: usuario=0, fondo=4]
+[14:23:33.889] U1 (usuario) EN COLA [esperando: usuario=1, fondo=4]
+[14:23:33.889] U2 (usuario) EN COLA [esperando: usuario=2, fondo=4]
+[14:23:33.890] U3 (usuario) EN COLA [esperando: usuario=3, fondo=4]
+[14:23:34.416] F1 TERMINA, en total 544 ms
+[14:23:34.422] U1 (usuario) EMPIEZA, esperó 532 ms
+[14:23:34.930] U1 TERMINA, en total 1040 ms
+[14:23:34.932] U2 (usuario) EMPIEZA, esperó 1042 ms
+[14:23:35.440] U2 TERMINA, en total 1550 ms
+[14:23:35.441] U3 (usuario) EMPIEZA, esperó 1551 ms
+[14:23:35.957] U3 TERMINA, en total 2067 ms
+[14:23:35.959] F2 (fondo) EMPIEZA, esperó 2071 ms
+[14:23:36.468] F2 TERMINA, en total 2581 ms
+[14:23:36.471] F3 (fondo) EMPIEZA, esperó 2583 ms
+[14:23:36.986] F3 TERMINA, en total 3098 ms
+[14:23:36.988] F4 (fondo) EMPIEZA, esperó 3100 ms
+[14:23:37.499] F4 TERMINA, en total 3611 ms
+[14:23:37.508] F5 (fondo) EMPIEZA, esperó 3620 ms
+[14:23:38.024] F5 TERMINA, en total 4135 ms
+[14:23:38.024] --- FIN ESCENARIO 1 ---
