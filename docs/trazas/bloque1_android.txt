@@ -1,0 +1,11 @@
+[12:45:24.221] RED: 9366 ms para 49.5 MB (con await)
+[12:45:28.439] DECODIFICAR (hilo principal): 3966 ms para 300000 elementos
+[12:45:30.780] jsonDecode en el hilo principal: 925 ms
+[12:45:30.935] Hilo principal -> mayor pausa de la animación: 929 ms
+[12:45:35.338] jsonDecode en Isolate.run: 2572 ms (300000 elementos)
+[12:45:35.498] Isolate.run -> mayor pausa de la animación: 309 ms
+[12:46:09.409] isolate #1 lanzado (vivos=1, puertos abiertos=2)
+[12:46:10.832] isolate #1: pantalla cerrada, pido que se mate
+[12:46:11.512] isolate cancelable: 300000 elementos
+[12:46:11.522] isolate #1 terminado, puertos cerrados (vivos=0, puertos abiertos=0)
+[12:46:11.668] Isolate cancelable -> mayor pausa de la animación: 124 ms
