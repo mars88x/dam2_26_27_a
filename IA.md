@@ -130,3 +130,88 @@
 * **Instrucción dada:** Pedí los pasos para publicar la web con el plan gratuito y ayuda para redactar el README con los apartados que pide el enunciado.
 * **Respuesta recibida:** Los comandos `flutter build web` y `firebase deploy`, y un borrador del README con las consultas, la foto, los isolates, la posición y las pruebas.
 * **Cambios realizados y motivo:** Publiqué la web y comprobé que se puede registrar y usar. Revisé el README contra mi código y dejé como "Por probar" lo que aún no había comprobado.  
+
+## Actividad AI2 — PSP UT02
+
+### Herramientas utilizadas
+
+He utilizado ChatGPT y Claude como herramientas de apoyo durante el desarrollo de esta actividad.
+
+### Bloque 1 — Esperar o calcular
+
+Utilicé Claude como apoyo para desarrollar la Cloud Function de pruebas y trabajar con la decodificación de JSON mediante isolates.
+
+Posteriormente utilicé ChatGPT para revisar las trazas obtenidas en Android e interpretar los tiempos de ejecución y las pausas de la animación.
+
+Las mediciones se realizaron desde mi propio equipo.
+
+### Bloque 2 — Varias peticiones a la vez
+
+**Herramienta:** ChatGPT.
+
+**Uso:** creación del pool de peticiones, gestión de estados, reintentos y desarrollo de la pantalla de pruebas.
+
+La herramienta me proporcionó el código de los archivos `pool_peticiones.dart` y `red_bloque2_screen.dart`.
+
+El código pasó el análisis de Flutter sin errores.
+
+Durante las pruebas tuve un problema al iniciar Firebase porque no encontraba Java. ChatGPT me ayudó a configurar las variables de entorno utilizando el Java de Android Studio.
+
+Realicé las cuatro mediciones con K = 1, 4, 8 y 16 desde el emulador de Android. También realicé la prueba de fallos y reintentos y guardé las trazas en el repositorio.
+
+### Bloque 3 — No pedir dos veces lo mismo
+
+**Herramienta:** ChatGPT.
+
+**Instrucciones literales utilizadas:**
+
+-¿Me puedes ayudar a implementar la protección contra peticiones duplicadas utilizando un mapa de peticiones en curso?
+
+-¿Puedes pasarme el código completo de recursos_service.dart para comprobar cómo se gestionan las peticiones simultáneas al mismo recurso?
+
+-He tenido problemas al modificar el método pedirRecurso(). ¿Puedes revisar mi código y decirme cómo corregirlo sin afectar al resto de la aplicación?
+
+-¿Puedes simplificar el código de la protección contra duplicados utilizando Future y Map para que me resulte más fácil entender su funcionamiento y explicarlo durante la defensa?
+
+ChatGPT me ayudó a crear el servicio de recursos y la pantalla de pruebas. También me proporcionó código para implementar y simplificar la protección mediante un mapa de peticiones en curso.
+
+Al principio tuve errores al sustituir el método porque dupliqué parte del código. ChatGPT me ayudó a corregirlo y a separar la descarga HTTP de la protección contra duplicados.
+
+Durante las pruebas detecté que el contador de Firebase no mostraba correctamente las llamadas concurrentes. Con ayuda de ChatGPT cambié el sistema de recuento para utilizar las trazas de Android y comprobé los resultados mediante PowerShell.
+
+Realicé personalmente las dos pruebas de 100 ejecuciones desde mi ordenador.
+
+Resultados:
+
+- Sin protección: 200 llamadas y 100 duplicadas.
+- Con protección: 100 llamadas y 0 duplicadas.
+
+Mi principal duda era cómo compartir una petición que todavía no había terminado. La solución utiliza un mapa que guarda el Future de cada recurso y permite reutilizarlo hasta que finalice.
+
+La implementación de la protección recibió asistencia directa de ChatGPT.
+
+### Bloque 4 — Lo del usuario primero
+
+**Herramientas:** Claude y ChatGPT.
+
+**Uso:** desarrollo de una cola con prioridad y revisión de las trazas.
+
+Claude me proporcionó los archivos `cola_prioridad.dart` y `red_bloque4_screen.dart`. Añadí el acceso al bloque 4 en el menú del laboratorio de red.
+
+El análisis de Flutter no mostró errores de compilación, únicamente un aviso de estilo por el uso de varios guiones bajos.
+
+Se utilizó una regla que permite hasta tres adelantos consecutivos del usuario antes de atender una petición de fondo que esté esperando.
+
+Al principio no entendía bien el orden de ejecución de las peticiones. Claude me explicó cómo funcionaba la prioridad y por qué las peticiones del usuario podían adelantar a las que estaban esperando, pero no interrumpir una petición que ya se estaba ejecutando.
+
+Realicé los dos escenarios desde Android y guardé las trazas en el repositorio. ChatGPT me ayudó a interpretar los resultados.
+
+### Informe y documentación
+
+Utilicé ChatGPT para organizar los resultados de las pruebas, preparar el informe PDF y ayudarme a redactar esta bitácora.
+
+Las mediciones, trazas y recuentos incluidos en la entrega proceden de las ejecuciones realizadas en mi equipo.
+
+También utilicé ambas herramientas como apoyo para preparar los mensajes de los commits y resolver dudas sobre Git.
+
+El uso de inteligencia artificial ha incluido tanto explicaciones como generación y corrección de código, tal y como se indica en los apartados anteriores.
