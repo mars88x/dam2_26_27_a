@@ -59,3 +59,4 @@ ui-debug.log
 tools/node_modules/
 ui-debug.log
 firestore-debug.log
+functions/node_modules/
