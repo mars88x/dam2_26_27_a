@@ -10,6 +10,7 @@ import '../widgets/mapa_mensajes.dart';
 import '../widgets/estado_pantalla.dart';
 import '../theme/app_tema.dart';
 import '../widgets/fondo_messend.dart';
+import 'red_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -156,6 +157,14 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: _cerrarSesion,
             icon: const Icon(Icons.logout),
             label: const Text('Cerrar sesión'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const RedScreen()),
+            ),
+            icon: const Icon(Icons.network_check),
+            label: const Text('Laboratorio de red (AI2)'),
           ),
         ],
       ),
