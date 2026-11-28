@@ -1,0 +1,17 @@
+[13:23:08.163] POOL iniciado: K=2
+[13:23:08.163] normal-1795872188163149: en cola
+[13:23:08.164] fallo-1795872188163149: en cola
+[13:23:08.164] normal-1795872188163149: en curso, trabajador=1, intento=1
+[13:23:08.166] fallo-1795872188163149: en curso, trabajador=2, intento=1
+[13:23:08.682] fallo-1795872188163149: fallida (Exception: HTTP 503)
+[13:23:08.682] fallo-1795872188163149: en cola, reintento en 500 ms
+[13:23:08.686] normal-1795872188163149: terminada
+[13:23:09.185] fallo-1795872188163149: en curso, trabajador=2, intento=2
+[13:23:09.714] fallo-1795872188163149: fallida (Exception: HTTP 503)
+[13:23:09.715] fallo-1795872188163149: en cola, reintento en 1000 ms
+[13:23:10.717] fallo-1795872188163149: en curso, trabajador=2, intento=3
+[13:23:11.229] fallo-1795872188163149: fallida (Exception: HTTP 503)
+[13:23:11.230] fallo-1795872188163149: en cola, reintento en 2000 ms
+[13:23:13.235] fallo-1795872188163149: en curso, trabajador=2, intento=4
+[13:23:13.754] fallo-1795872188163149: terminada
+[13:23:13.757] POOL terminado: K=2, tiempo=5594 ms
