@@ -59,3 +59,8 @@ ui-debug.log
 tools/node_modules/
 ui-debug.log
 firestore-debug.log
+
+functions/venv/
+functions/node_modules/
+functions/__pycache__/
+functions/.secret.local
