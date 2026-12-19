@@ -12,6 +12,7 @@ import '../theme/app_tema.dart';
 import '../widgets/fondo_messend.dart';
 import 'panel_screen.dart';
 import '../services/usuario_service.dart';
+import 'chat_en_vivo_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -265,10 +266,18 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.dashboard_outlined),
             tooltip: 'Panel',
             onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const PanelScreen()),
-            ),
+             context,
+             MaterialPageRoute(builder: (_) => const PanelScreen()),
+           ),
           ),
+          IconButton(
+            icon: const Icon(Icons.bolt_outlined),
+            tooltip: 'Chat en vivo',
+            onPressed: () => Navigator.push(
+             context,
+             MaterialPageRoute(builder: (_) => const ChatEnVivoScreen()),
+            ),
+           ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: CircleAvatar(

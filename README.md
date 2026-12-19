@@ -382,7 +382,7 @@ flowchart LR
     Fn -- "actualiza el contador" --> FS
     Fn -. "2. push (no implementado)" .-> FCM
     FCM -. "notificación" .-> App
-    App -. "3. WebSocket, en los dos sentidos (no implementado)" .- WS
+    App -. "3. WebSocket, en los dos sentidos" .- WS
 ```
 
 1. **Petición-respuesta:** la app pregunta y espera una respuesta; lo uso para reservar un nombre de usuario y para pedir el tiempo.
@@ -406,6 +406,31 @@ son las notificaciones push reales, que dependen de FCM.
 - Test de concurrencia: `tools/probar_concurrencia.py`.
 - Registro de las funciones: el emulador muestra "Beginning execution" y
   "Finished" por cada llamada; guardé capturas de ese log.
+
+## WebSocket (Bloque 6)
+
+Servidor en Dart con `shelf` y `shelf_web_socket` (`servidor_ws/`) y cliente en
+Flutter con `web_socket_channel` (`lib/services/chat_ws_service.dart`).
+Arranque: `cd servidor_ws` y `dart run bin/servidor_ws.dart` (puerto 8081).
+La app se conecta a `ws://localhost:8081`, o a la dirección que se pase con
+`--dart-define=WS_URL=...` (en el emulador de Android: `ws://10.0.2.2:8081`).
+
+Un mensaje enviado por un cliente lo recibe el resto al instante, sin que
+nadie pregunte. Con peticiones HTTP, los otros clientes tendrían que consultar
+cada pocos segundos; con WebSocket el servidor empuja el mensaje cuando llega.
+El servidor valida lo que recibe (JSON con `texto` de 1 a 500 caracteres) y
+avisa de cuántos clientes hay conectados.
+
+Reconexión: si se cae la conexión, el cliente muestra "Reconectando..." y
+reintenta esperando 1, 2, 4, 8... segundos (máximo 30). Lo probé con dos
+navegadores (Chrome y Edge) y dos usuarios distintos: al parar el servidor los
+dos pasaron a "Reconectando..." y, al arrancarlo de nuevo, volvieron solos a
+"Conectado" sin recargar la página.
+
+Limitaciones: el servidor no comprueba quién es el usuario, así que el autor lo
+manda el cliente y podría suplantarse; no guarda mensajes (solo los reparte) y
+no está desplegado: corre en mi PC. Para producción habría que verificar el
+token de Firebase al conectar.
 
 ## 14. Uso de IA
 

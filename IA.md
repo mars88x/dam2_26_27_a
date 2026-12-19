@@ -209,3 +209,17 @@ comprobado leyendo las reglas, no probado.
 
 **Decisión mía:** no los he corregido por falta de tiempo y los dejo
 documentados como limitaciones conocidas.
+
+### 19/12/2026 · Fase 3, Bloque 6 (WebSocket)
+
+**Qué pedí:** un servidor WebSocket en Dart y un cliente Flutter con
+reconexión automática.
+
+**Qué hice yo:** probé con dos navegadores a la vez, paré el servidor para
+comprobar la reconexión y revisé la validación de mensajes del servidor y el
+retroceso exponencial del cliente. Al pegar el botón del chat en la barra de
+`home_screen.dart` quedó mal cerrado un paréntesis y `flutter analyze` dio un
+error; lo corregí quitando el cierre sobrante.
+
+**Limitación que acepto:** no hay autenticación en el WebSocket y lo declaro en
+el README.
