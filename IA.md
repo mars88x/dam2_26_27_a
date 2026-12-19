@@ -175,8 +175,9 @@ mostrar los errores al usuario.
 **Qué hice yo:** instalé `cloud_functions`, apunté la app al emulador de
 Functions, cambié `guardar` a `merge: true` (sin eso borraba el campo
 `usuario`) y probé con dos cuentas: la primera reserva el nombre y a la
-segunda le sale que ya está cogido. Comprobé en el emulador de Firestore que
-solo queda un documento en `nombres_usuario`.
+segunda le sale que ya está cogido. Comprobé en el emulador de Firestore que cada nombre reservado queda en un único
+documento de nombres_usuario, con el uid de su dueño.
+
 ### 19/12/2026 · Fase 3, Bloques 7 y 8 (peticiones y diagrama)
 
 **Qué pedí:** un script con las peticiones a las funciones y un diagrama de
@@ -185,5 +186,26 @@ los cuatro modelos de comunicación.
 **Qué hice yo:** ejecuté el script contra los emuladores y apunté los códigos
 HTTP reales en lugar de los que esperaba la IA. En el diagrama dejé marcado como
 no implementado lo que todavía no está hecho en la app.
+
 La IA esperaba esos códigos y los comprobé al ejecutar el script. El script mostraba mal los acentos por la codificación del 
 archivo y lo corregí guardándolo como UTF-8 con marca.
+
+### 19/12/2026 · Fase 3, revisión de las funciones del servidor
+
+**Qué pedí:** una revisión de cada función de `main.py` con dos preguntas:
+qué pasa si el cliente miente y qué pasa si se llama dos veces a la vez.
+
+**Cómo se hizo:** intenté lanzar un subagente revisor, pero se cortó por el
+límite de uso de la plataforma, así que la revisión la hizo Claude
+directamente y no un agente independiente.
+
+**Hallazgos:** (1) `reservar_nombre_sin_transaccion` es insegura y no debe
+estar desplegada en producción; (2) `mensaje_creado` puede contar dos veces el
+mismo mensaje porque los disparadores se entregan al menos una vez;
+(3) cualquier usuario puede inflar el contador creando mensajes; (4)
+`resumen_diario` carga todos los mensajes en memoria. Las reglas impiden que un
+cliente escriba `usuario` o toque `nombres_usuario`, pero eso solo está
+comprobado leyendo las reglas, no probado.
+
+**Decisión mía:** no los he corregido por falta de tiempo y los dejo
+documentados como limitaciones conocidas.

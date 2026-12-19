@@ -296,6 +296,10 @@ con un POST a `http://127.0.0.1:5001/prueba1-22fe9/us-central1/resumen_diario-0`
 y compruebo el resultado en Firestore. Los datos del emulador se borran al
 reiniciarlo, por eso las pruebas parten de cero cada vez.
 
+**Limitaciones conocidas.** `reservar_nombre_sin_transaccion` existe solo para
+demostrar el fallo y no debería desplegarse. `mensaje_creado` no es idempotente:
+si Firestore entrega el evento dos veces, el contador suma dos.
+
 ## Funciones como valores (Bloque 1)
 
 Los tipos de función y las utilidades están en `lib/utils/mensajes_utils.dart`:
