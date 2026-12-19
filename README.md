@@ -360,6 +360,49 @@ UNIQUE, así que la unicidad hay que construirla (aquí, un documento por nombre
 cuyo id es el propio nombre). En una base relacional bastaría un índice UNIQUE y
 la base rechazaría el duplicado sola.
 
+## Diagrama de comunicación (Bloque 8)
+
+```mermaid
+flowchart LR
+    App["App Flutter"]
+    Fn["Cloud Functions (Python)"]
+    FS[("Firestore")]
+    API["Open-Meteo (API pública)"]
+    FCM["FCM"]
+    WS["Servidor WebSocket (Dart)"]
+
+    App -- "1. petición-respuesta: reservar_nombre y salud" --> Fn
+    App -- "1. petición-respuesta: GET del tiempo" --> API
+    App -- "escribe un mensaje" --> FS
+    FS -. "4. disparador: mensaje_creado" .-> Fn
+    Fn -- "actualiza el contador" --> FS
+    Fn -. "2. push (no implementado)" .-> FCM
+    FCM -. "notificación" .-> App
+    App -. "3. WebSocket, en los dos sentidos (no implementado)" .- WS
+```
+
+1. **Petición-respuesta:** la app pregunta y espera una respuesta; lo uso para reservar un nombre de usuario y para pedir el tiempo.
+2. **Push:** el servidor avisa al móvil aunque la app esté cerrada, a través de FCM.
+3. **WebSocket:** una conexión abierta por la que cliente y servidor se envían mensajes cuando quieran.
+4. **Disparador:** un cambio en la base de datos lanza una función sin que nadie la llame; así cuenta `mensaje_creado` los mensajes.
+
+## Infraestructura y comprobación (Bloque 7)
+
+He usado el Emulator Suite de Firebase (Auth, Firestore y Functions) en vez
+de desplegar en Blaze, porque así no necesito tarjeta ni cuota y todo lo que
+pruebo es reproducible en cualquier PC con `firebase emulators:start --config
+firebase.proyecto.json --project prueba1-22fe9`. Lo que no puedo comprobar así
+son las notificaciones push reales, que dependen de FCM.
+
+- Ruta de salud: `GET /salud` devuelve `{"estado": "vivo", ...}`; la capturé
+  junto con el registro de ejecución del emulador.
+- Colección de peticiones: `tools/peticiones.ps1` lanza la ruta de salud y
+  `reservar_nombre`: con un nombre válido devuelve el nombre, con un nombre
+  inválido responde 400 y sin sesión responde 401.
+- Test de concurrencia: `tools/probar_concurrencia.py`.
+- Registro de las funciones: el emulador muestra "Beginning execution" y
+  "Finished" por cada llamada; guardé capturas de ese log.
+
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.

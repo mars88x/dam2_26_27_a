@@ -177,3 +177,13 @@ Functions, cambié `guardar` a `merge: true` (sin eso borraba el campo
 `usuario`) y probé con dos cuentas: la primera reserva el nombre y a la
 segunda le sale que ya está cogido. Comprobé en el emulador de Firestore que
 solo queda un documento en `nombres_usuario`.
+### 19/12/2026 · Fase 3, Bloques 7 y 8 (peticiones y diagrama)
+
+**Qué pedí:** un script con las peticiones a las funciones y un diagrama de
+los cuatro modelos de comunicación.
+
+**Qué hice yo:** ejecuté el script contra los emuladores y apunté los códigos
+HTTP reales en lugar de los que esperaba la IA. En el diagrama dejé marcado como
+no implementado lo que todavía no está hecho en la app.
+La IA esperaba esos códigos y los comprobé al ejecutar el script. El script mostraba mal los acentos por la codificación del 
+archivo y lo corregí guardándolo como UTF-8 con marca.
