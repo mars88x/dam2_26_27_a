@@ -1,4 +1,6 @@
-from firebase_admin import initialize_app
+import re
+
+from firebase_admin import firestore, initialize_app
 from firebase_functions import https_fn, options
 
 # Inicializa el SDK de administrador de Firebase una sola vez
@@ -6,6 +8,41 @@ initialize_app()
 
 # Limita cuántas instancias puede crear cada función (evita gastos por error)
 options.set_global_options(max_instances=5)
+
+# Nombre de usuario: 3 a 20 caracteres, solo minúsculas, números y guion bajo
+PATRON_USUARIO = re.compile(r"^[a-z0-9_]{3,20}$")
+
+def _db():
+    # El cliente se crea al usarlo, no al cargar el archivo
+    return firestore.client()
+
+def _uid_de(req: https_fn.CallableRequest) -> str:
+    """El uid sale del token de Firebase, nunca de lo que mande el cliente."""
+    if req.auth is None:
+        raise https_fn.HttpsError(
+            https_fn.FunctionsErrorCode.UNAUTHENTICATED,
+            "Hay que iniciar sesión",
+        )
+    return req.auth.uid
+
+
+def _nombre_de(req: https_fn.CallableRequest) -> str:
+    datos = req.data if isinstance(req.data, dict) else {}
+    nombre = str(datos.get("nombre", "")).strip().lower()
+    if not PATRON_USUARIO.match(nombre):
+        raise https_fn.HttpsError(
+            https_fn.FunctionsErrorCode.INVALID_ARGUMENT,
+            "El nombre debe tener de 3 a 20 caracteres: letras, números o _",
+        )
+    return nombre
+
+
+def _ya_cogido() -> https_fn.HttpsError:
+    return https_fn.HttpsError(
+        https_fn.FunctionsErrorCode.ALREADY_EXISTS,
+        "Ese nombre de usuario ya está cogido",
+    )
+
 
 
 @https_fn.on_request()
@@ -16,3 +53,65 @@ def salud(req: https_fn.Request) -> https_fn.Response:
         status=200,
         mimetype="application/json",
     )
+
+@firestore.transactional
+def _reservar(transaccion, db, uid: str, nombre: str) -> None:
+    ref_nombre = db.collection("nombres_usuario").document(nombre)
+    ref_perfil = db.collection("perfiles").document(uid)
+
+    # En una transacción primero se lee todo y después se escribe
+    doc_nombre = ref_nombre.get(transaction=transaccion)
+    doc_perfil = ref_perfil.get(transaction=transaccion)
+
+    if doc_nombre.exists and doc_nombre.to_dict().get("uid") != uid:
+        raise _ya_cogido()
+
+    anterior = None
+    if doc_perfil.exists:
+        anterior = doc_perfil.to_dict().get("usuario")
+
+    # Si ya tenía otro nombre, lo libera
+    if anterior and anterior != nombre:
+        transaccion.delete(db.collection("nombres_usuario").document(anterior))
+
+    transaccion.set(ref_nombre, {"uid": uid})
+    transaccion.set(ref_perfil, {"usuario": nombre}, merge=True)
+
+
+@https_fn.on_call()
+def reservar_nombre(req: https_fn.CallableRequest) -> dict:
+    """Reserva un nombre de usuario único, dentro de una transacción."""
+    uid = _uid_de(req)
+    nombre = _nombre_de(req)
+    db = _db()
+    # Comprobación rápida fuera de la transacción: si el nombre ya es de otro,
+    # se responde sin pelear por el documento. La garantía real la da la
+    # transacción de abajo, que vuelve a comprobarlo.
+    actual = db.collection("nombres_usuario").document(nombre).get()
+    if actual.exists and actual.to_dict().get("uid") != uid:
+        raise _ya_cogido()
+    try:
+        _reservar(db.transaction(max_attempts=5), db, uid, nombre)
+    except ValueError:
+        # Firestore aborta transacciones cuando muchas compiten por el mismo
+        # documento y la librería lanza ValueError al agotar los reintentos.
+        # Se responde rápido para que el cliente reintente.
+        raise https_fn.HttpsError(
+            https_fn.FunctionsErrorCode.UNAVAILABLE,
+            "Mucha competencia por ese nombre, inténtalo de nuevo",
+        )
+    return {"usuario": nombre}
+
+
+@https_fn.on_call()
+def reservar_nombre_sin_transaccion(req: https_fn.CallableRequest) -> dict:
+    """Igual que la anterior pero SIN transacción. Solo para la prueba del fallo."""
+    uid = _uid_de(req)
+    nombre = _nombre_de(req)
+    db = _db()
+    ref_nombre = db.collection("nombres_usuario").document(nombre)
+    if ref_nombre.get().exists:
+        raise _ya_cogido()
+    ref_nombre.set({"uid": uid})
+    db.collection("perfiles").document(uid).set({"usuario": nombre}, merge=True)
+    return {"usuario": nombre}
