@@ -296,9 +296,11 @@ con un POST a `http://127.0.0.1:5001/prueba1-22fe9/us-central1/resumen_diario-0`
 y compruebo el resultado en Firestore. Los datos del emulador se borran al
 reiniciarlo, por eso las pruebas parten de cero cada vez.
 
-**Limitaciones conocidas.** `reservar_nombre_sin_transaccion` existe solo para
-demostrar el fallo y no debería desplegarse. `mensaje_creado` no es idempotente:
-si Firestore entrega el evento dos veces, el contador suma dos.
+**Mejoras pendientes** (las encontró el agente revisor, ver `IA.md`):
+`reservar_nombre_sin_transaccion` existe solo para la demostración y no debería
+desplegarse; `mensaje_creado` no es idempotente y puede contar dos veces el
+mismo mensaje; las reglas de `mensajes` no limitan el tamaño ni validan la
+fecha, que la pone el cliente.
 
 ## Funciones como valores (Bloque 1)
 
@@ -431,6 +433,25 @@ Limitaciones: el servidor no comprueba quién es el usuario, así que el autor l
 manda el cliente y podría suplantarse; no guarda mensajes (solo los reparte) y
 no está desplegado: corre en mi PC. Para producción habría que verificar el
 token de Firebase al conectar.
+
+## Cómo arrancar la Fase 3
+
+Hace falta Flutter, Node (para `firebase-tools`), Java (el de Android Studio
+sirve) y Python 3.12. Todo corre en local, sin claves.
+
+1. Una vez, preparar las funciones:
+   `python -m venv functions\venv` y
+   `functions\venv\Scripts\pip install -r functions\requirements.txt`
+2. Emuladores (terminal 1), desde la raíz del repositorio:
+   `firebase emulators:start --config firebase.proyecto.json --project prueba1-22fe9`
+3. Servidor WebSocket (terminal 2): `cd servidor_ws` y
+   `dart run bin/servidor_ws.dart`
+4. App (terminal 3), por ejemplo en Chrome:
+   `flutter run -d chrome --web-port 5050 --dart-define=USAR_EMULADORES=true`
+   y registrar uno o dos usuarios de prueba (los emuladores arrancan vacíos).
+5. Pruebas por línea de comandos: `.\tools\peticiones.ps1` (peticiones a las
+   funciones) y `functions\venv\Scripts\python.exe tools\probar_concurrencia.py reservar_nombre`
+   (50 llamadas simultáneas).
 
 ## 14. Uso de IA
 

@@ -190,25 +190,38 @@ no implementado lo que todavía no está hecho en la app.
 La IA esperaba esos códigos y los comprobé al ejecutar el script. El script mostraba mal los acentos por la codificación del 
 archivo y lo corregí guardándolo como UTF-8 con marca.
 
-### 19/12/2026 · Fase 3, revisión de las funciones del servidor
+### 19/12/2026 · Fase 3, agente revisor de las funciones del servidor
 
-**Qué pedí:** una revisión de cada función de `main.py` con dos preguntas:
-qué pasa si el cliente miente y qué pasa si se llama dos veces a la vez.
+**Qué creé:** un subagente de revisión con un prompt fijo, guardado en
+`tools/agente_revisor.md`. Para cada función de `functions/main.py` responde
+dos preguntas: qué pasa si el cliente miente y qué pasa si llegan dos llamadas
+a la vez, o el mismo evento dos veces. Solo lee, no modifica nada.
 
-**Cómo se hizo:** intenté lanzar un subagente revisor, pero se cortó por el
-límite de uso de la plataforma, así que la revisión la hizo Claude
-directamente y no un agente independiente.
+**Cómo lo usé:** lo lancé desde la conversación con Claude sobre `main.py`,
+`firestore.rules` y `usuario_service.dart`, sin pasarle mis conclusiones para
+que no se apoyara en ellas. Una primera ejecución se cortó por el límite de uso
+de la plataforma y la repetí.
 
-**Hallazgos:** (1) `reservar_nombre_sin_transaccion` es insegura y no debe
-estar desplegada en producción; (2) `mensaje_creado` puede contar dos veces el
-mismo mensaje porque los disparadores se entregan al menos una vez;
-(3) cualquier usuario puede inflar el contador creando mensajes; (4)
-`resumen_diario` carga todos los mensajes en memoria. Las reglas impiden que un
-cliente escriba `usuario` o toque `nombres_usuario`, pero eso solo está
-comprobado leyendo las reglas, no probado.
+**Qué encontró:**
+1. `mensaje_creado` no es idempotente: si el evento se entrega dos veces, el
+   contador suma 2, y un cliente puede borrar y recrear un mensaje para volver
+   a dispararlo. Arreglo: guardar el id del evento en `eventos_procesados`
+   dentro de una transacción.
+2. `reservar_nombre_sin_transaccion` es insegura y se desplegaría igual que
+   las demás. Arreglo: quitarla o dejarla solo en el emulador.
+3. Las reglas de `mensajes` solo comprueban `autorUid`: no limitan tamaño ni
+   campos, y la `fecha` la pone el cliente, así que puede falsear el resumen
+   diario. Arreglo: exigir `fecha == request.time` y limitar el texto.
+4. `resumen_diario` descarga todos los mensajes para contarlos; sería mejor
+   `count()`.
+5. `reservar_nombre` convierte cualquier `ValueError` en "unavailable"; conviene
+   registrar el error en el log.
 
-**Decisión mía:** no los he corregido por falta de tiempo y los dejo
-documentados como limitaciones conocidas.
+`salud` y `reservar_nombre` salieron sin hallazgos, y las reglas impiden que un
+cliente escriba `usuario` o toque `nombres_usuario`.
+
+**Qué hice con ello:** no he corregido ninguno de los cinco; quedan anotados
+como mejoras pendientes en el README.
 
 ### 19/12/2026 · Fase 3, Bloque 6 (WebSocket)
 
