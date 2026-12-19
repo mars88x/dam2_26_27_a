@@ -327,6 +327,39 @@ así que no hay nada fijo ni secreto en el código. Por ejemplo:
 
     flutter run -d chrome --dart-define=CLIMA_URL=https://api.open-meteo.com/v1/nada
 
+## Transacciones: nombre de usuario único (Bloque 4)
+
+El problema: dos usuarios pueden pedir el mismo nombre a la vez. Si el cliente
+comprobara "¿está libre?" y luego escribiera, los dos verían "libre" y los dos
+lo reservarían. Por eso la operación vive en el servidor (`reservar_nombre`): un
+cliente puede mentir o saltarse la comprobación, el servidor no. Dentro de una
+transacción de Firestore leo `nombres_usuario/{nombre}` y, si está libre, escribo
+ese documento y el campo `usuario` del perfil. Las reglas (`firestore.rules`)
+impiden que el cliente escriba `usuario` o toque `nombres_usuario`. Desde la app
+se usa en la pestaña Perfil (`lib/services/usuario_service.dart`).
+
+Prueba concurrente (`tools/probar_concurrencia.py`, 50 llamadas simultáneas al
+mismo nombre, en el emulador):
+
+| Versión | Resultado |
+|---|---|
+| Sin transacción | 48 aceptadas y 2 rechazadas; 48 perfiles acabaron con el mismo nombre |
+| Con transacción | 1 aceptada; un solo perfil con ese nombre |
+
+Con transacción, bajo 50 intentos a la vez sobre un mismo documento, Firestore
+aborta muchas transacciones por contención. En ese caso la función responde 503
+("inténtalo de nuevo") y el script reintenta. Lo que se mantiene siempre es que
+hay una sola reserva. El emulador arranca un proceso de Python por cada llamada
+simultánea, así que el script calienta en escalones (5, 10, 20, 35 y 50). La
+captura sin transacción se hizo con una versión anterior del script, que solo
+se diferenciaba en los reintentos del 503, que esa función no usa.
+
+Firestore frente a una base relacional: Firestore da transacciones por
+documento con reintentos automáticos y escala bien, pero no tiene restricción
+UNIQUE, así que la unicidad hay que construirla (aquí, un documento por nombre
+cuyo id es el propio nombre). En una base relacional bastaría un índice UNIQUE y
+la base rechazaría el duplicado sola.
+
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.

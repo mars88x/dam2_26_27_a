@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'firebase_options.dart';
 import 'MiApp.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 
 // Se activa al compilar, nunca a mano:
 //   flutter run --dart-define=USAR_EMULADORES=true
@@ -32,6 +33,7 @@ void main() async {
     final host = _hostEmuladores();
     await FirebaseAuth.instance.useAuthEmulator(host, 9099);
     FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
+    FirebaseFunctions.instance.useFunctionsEmulator(host, 5001);
     debugPrint('Messend usa los emuladores de Firebase en $host');
   }
   runApp(const MiApp());

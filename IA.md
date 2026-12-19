@@ -166,3 +166,14 @@ forzar el 404. Revisé qué hace cada línea de `mensajes_utils.dart` y de
 
 **Limitaciones que veo:** las coordenadas de Madrid están fijas en el código,
 y el estado vacío de la API no lo he podido provocar, solo lo he implementado.
+
+### 19/12/2026 · Fase 3, conexión de la app con `reservar_nombre`
+
+**Qué pedí:** el código para llamar desde Flutter a la función del servidor y
+mostrar los errores al usuario.
+
+**Qué hice yo:** instalé `cloud_functions`, apunté la app al emulador de
+Functions, cambié `guardar` a `merge: true` (sin eso borraba el campo
+`usuario`) y probé con dos cuentas: la primera reserva el nombre y a la
+segunda le sale que ya está cogido. Comprobé en el emulador de Firestore que
+solo queda un documento en `nombres_usuario`.

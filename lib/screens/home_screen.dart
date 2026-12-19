@@ -11,6 +11,7 @@ import '../widgets/estado_pantalla.dart';
 import '../theme/app_tema.dart';
 import '../widgets/fondo_messend.dart';
 import 'panel_screen.dart';
+import '../services/usuario_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +23,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _mensajesService = MensajesService();
   final _auth = AuthService();
+  final _usuarios = UsuarioService();
+  final _usuarioCtrl = TextEditingController();
+  String? _usuario;
+  String? _avisoUsuario;
+  bool _guardandoUsuario = false;
   StreamSubscription<List<Mensaje>>? _suscripcion;
   List<Mensaje>? _mensajes;
   Object? _error;
@@ -39,11 +45,13 @@ class _HomeScreenState extends State<HomeScreen> {
       }),
       onError: (e) => setState(() => _error = e),
     );
+    _cargarUsuario();
   }
 
   @override
   void dispose() {
     _suscripcion?.cancel(); // se cierra la suscripción al destruir la pantalla
+    _usuarioCtrl.dispose();
     super.dispose();
   }
 
@@ -51,6 +59,35 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.pushNamed(context, '/nuevo');
     if (!mounted) return;
     setState(() => _version++);
+  }
+  Future<void> _cargarUsuario() async {
+    try {
+      final u = await _usuarios.obtenerActual();
+      if (!mounted) return;
+      setState(() => _usuario = u);
+    } catch (_) {
+      // Si falla la lectura, simplemente no se muestra el nombre.
+    }
+  }
+
+  Future<void> _guardarUsuario() async {
+    setState(() {
+      _guardandoUsuario = true;
+      _avisoUsuario = null;
+    });
+    try {
+      final guardado = await _usuarios.reservar(_usuarioCtrl.text);
+      if (!mounted) return;
+      setState(() {
+        _usuario = guardado;
+        _avisoUsuario = 'Nombre reservado: @$guardado';
+      });
+    } on UsuarioException catch (e) {
+      if (!mounted) return;
+      setState(() => _avisoUsuario = e.mensaje);
+    } finally {
+      if (mounted) setState(() => _guardandoUsuario = false);
+    }
   }
 
   Future<void> _cerrarSesion() async {
@@ -148,6 +185,42 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(_auth.correoActual ?? 'Sin sesión',
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    _usuario == null
+                        ? 'Aún no tienes nombre de usuario'
+                        : 'Tu usuario: @$_usuario',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _usuarioCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Nombre de usuario',
+                      helperText: '3 a 20 caracteres: minúsculas, números y _',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: _guardandoUsuario ? null : _guardarUsuario,
+                    child: Text(
+                        _guardandoUsuario ? 'Reservando...' : 'Reservar nombre'),
+                  ),
+                  if (_avisoUsuario != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(_avisoUsuario!),
+                    ),
                 ],
               ),
             ),

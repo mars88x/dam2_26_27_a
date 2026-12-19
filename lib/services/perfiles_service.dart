@@ -10,7 +10,7 @@ class PerfilesService {
 
   // El ID del documento es el uid del usuario, así cada usuario tiene su perfil.
   Future<void> guardar(String uid, Perfil perfil) async {
-    await _coleccion.doc(uid).set(perfil);
+    await _coleccion.doc(uid).set(perfil, SetOptions(merge: true));
   }
 
   Future<Perfil?> obtener(String uid) async {
