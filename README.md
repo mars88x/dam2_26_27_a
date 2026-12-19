@@ -296,6 +296,37 @@ con un POST a `http://127.0.0.1:5001/prueba1-22fe9/us-central1/resumen_diario-0`
 y compruebo el resultado en Firestore. Los datos del emulador se borran al
 reiniciarlo, por eso las pruebas parten de cero cada vez.
 
+## Funciones como valores (Bloque 1)
+
+Los tipos de función y las utilidades están en `lib/utils/mensajes_utils.dart`:
+
+- `typedef FiltroMensaje` y `typedef AlSeleccionar`: tipos de función que paso como valores.
+- `onSeleccionar` (tipo `AlSeleccionar`) es el callback de `ListaMensajes`
+  (`lib/widgets/lista_mensajes.dart`). El widget solo avisa de qué mensaje se ha
+  tocado y la pantalla decide qué hacer con él.
+- `where` en `filtrar`, `fold` en `contarPorAutor`, `sort` en `ordenarPorFecha`
+  y `map` en `ListaMensajes` y en el desplegable de `panel_screen.dart`.
+- Closure: `deAutor(autor)` devuelve una función que recuerda el autor elegido.
+
+La pantalla Panel (`lib/screens/panel_screen.dart`) se abre desde el icono del
+panel en la barra superior de la pantalla principal.
+
+## API REST pública (Bloque 2)
+
+Uso Open-Meteo (`api.open-meteo.com`), que es pública y no necesita clave, para
+mostrar la temperatura y el viento de Madrid (con las coordenadas fijas). El
+código está en `lib/services/clima_service.dart` y la respuesta se convierte con
+`Clima.fromJson`. Cada petición tiene un timeout de 8 segundos y un reintento
+si hay timeout o fallo de conexión. La pantalla distingue cuatro estados:
+cargando, datos, vacío (la API responde sin datos) y error con botón
+"Reintentar". El estado de error lo he comprobado lanzando la app con una URL
+que no existe, y la API respondió 404.
+
+La URL se puede cambiar al lanzar la app con `--dart-define=CLIMA_URL=...`,
+así que no hay nada fijo ni secreto en el código. Por ejemplo:
+
+    flutter run -d chrome --dart-define=CLIMA_URL=https://api.open-meteo.com/v1/nada
+
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.

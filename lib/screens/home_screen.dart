@@ -10,6 +10,7 @@ import '../widgets/mapa_mensajes.dart';
 import '../widgets/estado_pantalla.dart';
 import '../theme/app_tema.dart';
 import '../widgets/fondo_messend.dart';
+import 'panel_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -186,6 +187,14 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.add_comment_outlined),
             tooltip: 'Nuevo mensaje',
             onPressed: _nuevoMensaje,
+          ),
+          IconButton(
+            icon: const Icon(Icons.dashboard_outlined),
+            tooltip: 'Panel',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PanelScreen()),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 16),

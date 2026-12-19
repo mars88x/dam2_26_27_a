@@ -151,3 +151,18 @@ dio 1. Al reiniciar el emulador se borran los datos, así que el resultado era
 correcto y la previsión estaba mal. La invocación manual de la programada
 también necesita el sufijo `-0` en el nombre (`resumen_diario-0`), que la IA no
 había anticipado.
+
+### 19/12/2026 · Fase 3, Bloques 1 y 2 (Flutter)
+
+**Qué pedí:** el código de la pantalla Panel: utilidades con funciones como
+valores y un servicio que consume una API REST pública.
+
+**Qué hice yo:** coloqué el botón del panel en la barra de `home_screen.dart`,
+ejecuté `flutter analyze` (solo salieron 5 avisos de tipo info en archivos que
+ya tenía, ninguno en los nuevos) y probé la app en Chrome. Comprobé el estado
+con datos y el estado de error, lanzando la app con una URL inexistente para
+forzar el 404. Revisé qué hace cada línea de `mensajes_utils.dart` y de
+`clima_service.dart`.
+
+**Limitaciones que veo:** las coordenadas de Madrid están fijas en el código,
+y el estado vacío de la API no lo he podido provocar, solo lo he implementado.
