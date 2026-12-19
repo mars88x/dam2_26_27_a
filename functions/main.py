@@ -1,7 +1,8 @@
 import re
 
+from datetime import datetime, timedelta, timezone
 from firebase_admin import firestore, initialize_app
-from firebase_functions import https_fn, options
+from firebase_functions import firestore_fn, https_fn, options, scheduler_fn
 
 # Inicializa el SDK de administrador de Firebase una sola vez
 initialize_app()
@@ -115,3 +116,34 @@ def reservar_nombre_sin_transaccion(req: https_fn.CallableRequest) -> dict:
     ref_nombre.set({"uid": uid})
     db.collection("perfiles").document(uid).set({"usuario": nombre}, merge=True)
     return {"usuario": nombre}
+
+@firestore_fn.on_document_created(document="mensajes/{mensaje_id}")
+def mensaje_creado(
+    event: firestore_fn.Event[firestore_fn.DocumentSnapshot | None],
+) -> None:
+    """Disparador de Firestore: cuando se crea un mensaje, suma 1 al contador."""
+    if event.data is None:
+        return
+    _db().collection("estadisticas").document("global").set(
+        {
+            "totalMensajes": firestore.Increment(1),
+            "ultimoMensajeId": event.params["mensaje_id"],
+        },
+        merge=True,
+    )
+
+@scheduler_fn.on_schedule(schedule="every 24 hours")
+def resumen_diario(event: scheduler_fn.ScheduledEvent) -> None:
+    """Función programada: cuenta los mensajes de las últimas 24 h y lo guarda."""
+    ahora = datetime.now(timezone.utc)
+    desde = ahora - timedelta(hours=24)
+    mensajes = (
+        _db()
+        .collection("mensajes")
+        .where("fecha", ">=", desde)
+        .stream()
+    )
+    total = len(list(mensajes))
+    _db().collection("estadisticas").document("resumen_diario").set(
+        {"mensajesUltimas24h": total, "calculadoEn": ahora}
+    )

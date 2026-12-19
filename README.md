@@ -269,6 +269,33 @@ Para Android, la misma línea sin `-d chrome` y con el emulador abierto.
 
 **Si falla en Android (Windows):** si el proyecto está en una unidad (por ejemplo `D:`) y la caché de Flutter en otra (`C:`), Gradle puede dar un error de Kotlin sobre las *incremental caches*. Se arregla añadiendo `kotlin.incremental=false` al archivo `%USERPROFILE%\.gradle\gradle.properties`, y después `flutter clean` y `flutter pub get`.
 
+## Funciones serverless (Bloque 3)
+
+He usado Cloud Functions en Python 3.12 y las he probado con el emulador de
+Firebase, sin activar Blaze. FaaS significa que subo funciones sueltas en vez
+de un servidor entero: la plataforma las arranca cuando hay un evento y yo no
+gestiono máquinas.
+
+| Función | Tipo | Qué hace el cliente | Qué hace el servidor |
+|---|---|---|---|
+| `salud` | HTTP | Nada, la consulta quien monitoriza | Responde que el servicio está vivo |
+| `reservar_nombre` | HTTP callable | Pide un nombre de usuario | Comprueba que esté libre y lo reserva en una transacción |
+| `mensaje_creado` | Disparador de Firestore | Solo escribe el mensaje | Suma 1 al contador `estadisticas/global` |
+| `resumen_diario` | Programada, cada 24 h | Nada | Cuenta los mensajes de las últimas 24 h y lo guarda en `estadisticas/resumen_diario` |
+
+**Comparación.** AWS Lambda es el mismo modelo dentro del ecosistema de AWS: se
+dispara desde servicios como S3 o API Gateway y se paga por invocación. Las
+Edge Functions de Supabase se ejecutan en Deno (TypeScript), cerca del usuario,
+y están ligadas a la base de datos Postgres y a la autenticación de Supabase.
+Cloud Functions me encaja mejor porque la app ya usa Auth y Firestore, y el
+disparador de Firestore no necesita configuración extra.
+
+**Limitaciones del emulador.** No emula las notificaciones push, que van por el
+FCM real. La función programada no se dispara sola, así que la invoco a mano
+con un POST a `http://127.0.0.1:5001/prueba1-22fe9/us-central1/resumen_diario-0`
+y compruebo el resultado en Firestore. Los datos del emulador se borran al
+reiniciarlo, por eso las pruebas parten de cero cada vez.
+
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.

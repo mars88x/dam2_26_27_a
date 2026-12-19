@@ -130,3 +130,24 @@
 * **Instrucción dada:** Pedí los pasos para publicar la web con el plan gratuito y ayuda para redactar el README con los apartados que pide el enunciado.
 * **Respuesta recibida:** Los comandos `flutter build web` y `firebase deploy`, y un borrador del README con las consultas, la foto, los isolates, la posición y las pruebas.
 * **Cambios realizados y motivo:** Publiqué la web y comprobé que se puede registrar y usar. Revisé el README contra mi código y dejé como "Por probar" lo que aún no había comprobado.  
+
+### 19/12/2026 · Fase 3, Bloque 3 (funciones serverless)
+
+**Qué pedí:** ayuda para escribir en Python un disparador de Firestore
+(`mensaje_creado`) y una función programada (`resumen_diario`).
+
+**Qué hice yo:** adapté los nombres de campo a mi modelo `Mensaje` (usa `fecha`
+como Timestamp), probé las dos funciones en el emulador creando un mensaje por
+la API REST de Firestore y leyendo el resultado, y revisé qué hace cada
+decorador para poder explicarlo.
+
+**Fallo que detecté:** la IA escribió `scheduler_fn.ScheduleEvent`, un tipo que
+no existe (se llama `ScheduledEvent`). Eso hacía que `main.py` no se cargara y
+el emulador no registraba ninguna función, ni siquiera el disparador. Lo vi en
+el log de la terminal del emulador y lo corregí.
+
+**Otra corrección:** la IA me dijo que el resumen diario daría 3 mensajes, pero
+dio 1. Al reiniciar el emulador se borran los datos, así que el resultado era
+correcto y la previsión estaba mal. La invocación manual de la programada
+también necesita el sufijo `-0` en el nombre (`resumen_diario-0`), que la IA no
+había anticipado.
