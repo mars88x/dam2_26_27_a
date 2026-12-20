@@ -50,6 +50,7 @@ dependencies:
   cloud_functions: ^6.5.1
   web_socket_channel: ^3.0.3
   firebase_messaging: ^16.7.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

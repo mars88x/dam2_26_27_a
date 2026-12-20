@@ -14,6 +14,7 @@ import 'panel_screen.dart';
 import '../services/usuario_service.dart';
 import 'chat_en_vivo_screen.dart';
 import '../services/notificaciones_service.dart';
+import '../screens/pago_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -296,6 +297,14 @@ class _HomeScreenState extends State<HomeScreen> {
              MaterialPageRoute(builder: (_) => const ChatEnVivoScreen()),
             ),
            ),
+          IconButton(
+            icon: const Icon(Icons.volunteer_activism_outlined),
+            tooltip: 'Donación',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PagoScreen()),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: CircleAvatar(

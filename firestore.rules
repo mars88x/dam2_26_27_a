@@ -13,6 +13,11 @@ service cloud.firestore {
          allow delete: if false;
        }
 
+       match /pedidos/{id} {
+         allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+         allow write: if false;
+       }
+
         // Nombres de usuario reservados: solo los toca el servidor.
         match /nombres_usuario/{nombre} {
           allow read, write: if false;

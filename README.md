@@ -437,7 +437,7 @@ token de Firebase al conectar.
 ## Cómo arrancar la Fase 3
 
 Hace falta Flutter, Node (para `firebase-tools`), Java (el de Android Studio
-sirve) y Python 3.12. Todo corre en local, sin claves.
+sirve) y Python 3.12. La app y los emuladores funcionan en local. Stripe requiere configurar las claves de prueba y la CLI solo si se quieren probar los pagos.
 
 1. Una vez, preparar las funciones:
    `python -m venv functions\venv` y
@@ -469,8 +469,20 @@ Limitaciones conocidas tras la revisión con el agente (detalle en IA.md): el t�
 los avisos pueden duplicarse si dos entregas llegan a la vez, y `reservar_nombre_sin_transaccion` sigue en el código como demostración de la condición de carrera.
 
 ### Pasarela de pago (Stripe)
-No la he implementado en esta fase. Necesitaba una cuenta de pruebas de Stripe y la CLI para recibir webhooks, y preferí dejar funcionando y probado el resto de bloques antes que entregar algo a medias.
 
+He implementado una donación de prueba de 5 € mediante Stripe Checkout.
+
+- La app solicita la creación de la sesión de pago a la Cloud Function `crear_pago`.
+- El servidor crea la sesión en modo de prueba; el importe se fija en el servidor.
+- Stripe envía el resultado al endpoint `stripe_webhook`.
+- El webhook comprueba la firma del evento antes de procesarlo.
+- Los pagos completados se guardan en la colección `pedidos` de Firestore, usando el ID de la sesión como identificador del documento.
+- Para evitar duplicados, se utiliza `DocumentReference.create()` y se captura `AlreadyExists`.
+- Los intentos fallidos se registran en `pagos_fallidos`.
+
+**Configuración local:** las claves `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` se guardan en `functions/.secret.local`, que no se debe subir al repositorio. Para recibir eventos se utiliza Stripe CLI y se reenvían al endpoint local del emulador de Functions.
+
+**Prueba realizada:** pago de 5 € con una tarjeta de prueba de Stripe. Se comprobó que el webhook respondió HTTP 200 y que el documento del pedido apareció en Firestore. No se ha realizado ningún cobro real.
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.

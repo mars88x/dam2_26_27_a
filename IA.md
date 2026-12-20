@@ -251,3 +251,13 @@ Relancé el agente revisor sobre `mensaje_creado` y `_avisar_menciones` tras añ
 - `autor` lo escribe el cliente, así que el título de la notificación se podría falsear, y no hay límite de menciones por minuto.
 - Menores: `reservar_nombre` borra la reserva anterior sin comprobar el uid, `fecha` la manda el cliente, y la regex de menciones también salta con correos.
   No he arreglado ninguno en esta fase por falta de tiempo para volver a probarlos. Quedan declarados en el README como limitaciones conocidas.
+
+## 20/12/2026 · Fase 3, integración de pagos con Stripe
+
+**Qué pedí:** ayuda para completar la integración de Stripe Checkout y comprobar el webhook en el emulador.
+
+**Qué hice yo:** configuré las claves de prueba localmente y Stripe CLI, realicé una donación de prueba de 5 € y reenvié el evento `checkout.session.completed`. Comprobé que Stripe recibió una respuesta HTTP 200 y que se creó el documento correspondiente en `pedidos` de Firestore.
+
+**Ayuda recibida:** revisamos el objeto recibido por el webhook (`to_dict()`), el error de bloqueo de la transacción de Firestore y una alternativa para evitar duplicados mediante `DocumentReference.create()` y la captura de `AlreadyExists`.
+
+**Qué corregí y comprobé:** sustituí la transacción de lectura y escritura por la creación atómica del documento, manteniendo la protección frente a eventos duplicados. La prueba se realizó en el entorno de Stripe, sin ningún cobro real.
