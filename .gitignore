@@ -64,3 +64,6 @@ functions/venv/
 functions/node_modules/
 functions/__pycache__/
 functions/.secret.local
+
+clave/
+*firebase-adminsdk*.json

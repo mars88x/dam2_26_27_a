@@ -1,7 +1,7 @@
 import re
 
 from datetime import datetime, timedelta, timezone
-from firebase_admin import firestore, initialize_app
+from firebase_admin import firestore, initialize_app, messaging
 from firebase_functions import firestore_fn, https_fn, options, scheduler_fn
 
 # Inicializa el SDK de administrador de Firebase una sola vez
@@ -117,20 +117,76 @@ def reservar_nombre_sin_transaccion(req: https_fn.CallableRequest) -> dict:
     db.collection("perfiles").document(uid).set({"usuario": nombre}, merge=True)
     return {"usuario": nombre}
 
+def _avisar_menciones(db, autor: str, texto: str, autor_uid: str, mensaje_id: str) -> None:
+    """Avisa por push a los usuarios mencionados con @nombre, nunca a todos."""
+    nombres = sorted(set(re.findall(r"@([a-z0-9_]{3,20})", texto.lower())))[:5]
+    for nombre in nombres:
+        doc_nombre = db.collection("nombres_usuario").document(nombre).get()
+        if not doc_nombre.exists:
+            continue
+        uid = doc_nombre.to_dict().get("uid")
+        if not uid or uid == autor_uid:
+            continue
+
+        ref_aviso = db.collection("avisos").document(f"{mensaje_id}_{uid}")
+        previo = ref_aviso.get()
+        if previo.exists and previo.to_dict().get("enviado"):
+            continue  # el mismo evento llegó dos veces: no se avisa dos veces
+
+        perfil = db.collection("perfiles").document(uid).get()
+        token = perfil.to_dict().get("fcmToken") if perfil.exists else None
+        titulo = f"{autor or 'Alguien'} te ha mencionado"
+        aviso = {
+            "uid": uid,
+            "titulo": titulo,
+            "texto": texto[:100],
+            "mensajeId": mensaje_id,
+            "enviado": False,
+        }
+        if not token:
+            aviso["error"] = "El usuario no tiene token guardado"
+        else:
+            try:
+                messaging.send(
+                    messaging.Message(
+                        token=token,
+                        notification=messaging.Notification(title=titulo, body=texto[:100]),
+                        data={"mensajeId": mensaje_id},
+                    )
+                )
+                aviso["enviado"] = True
+            except Exception as e:  # sin credenciales, token caducado...
+                aviso["error"] = str(e)[:300]
+        ref_aviso.set(aviso)
+
+
 @firestore_fn.on_document_created(document="mensajes/{mensaje_id}")
 def mensaje_creado(
     event: firestore_fn.Event[firestore_fn.DocumentSnapshot | None],
 ) -> None:
-    """Disparador de Firestore: cuando se crea un mensaje, suma 1 al contador."""
+    """Cuando se crea un mensaje: suma 1 al contador y avisa a los mencionados."""
     if event.data is None:
         return
-    _db().collection("estadisticas").document("global").set(
+    mensaje_id = event.params["mensaje_id"]
+    db = _db()
+    db.collection("estadisticas").document("global").set(
         {
             "totalMensajes": firestore.Increment(1),
-            "ultimoMensajeId": event.params["mensaje_id"],
+            "ultimoMensajeId": mensaje_id,
         },
         merge=True,
     )
+    datos = event.data.to_dict() or {}
+    try:
+        _avisar_menciones(
+            db,
+            str(datos.get("autor", "")),
+            str(datos.get("texto", "")),
+            str(datos.get("autorUid", "")),
+            mensaje_id,
+        )
+    except Exception as e:
+        print(f"No se pudieron enviar los avisos: {e}")
 
 @scheduler_fn.on_schedule(schedule="every 24 hours")
 def resumen_diario(event: scheduler_fn.ScheduledEvent) -> None:

@@ -6,6 +6,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/detalle_screen.dart';
 import 'screens/nuevo_mensaje_screen.dart';
 import 'theme/app_tema.dart';
+import 'services/notificaciones_service.dart';
 
 class MiApp extends StatelessWidget {
   const MiApp({super.key});
@@ -15,6 +16,8 @@ class MiApp extends StatelessWidget {
     return MaterialApp(
       title: 'Messend',
       debugShowCheckedModeBanner: false,
+      navigatorKey: navegadorGlobal,
+      scaffoldMessengerKey: mensajeroGlobal,
       theme: AppTema.claro,
       initialRoute: '/splash',
       routes: {

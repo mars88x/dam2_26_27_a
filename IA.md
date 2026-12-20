@@ -236,3 +236,8 @@ error; lo corregí quitando el cierre sobrante.
 
 **Limitación que acepto:** no hay autenticación en el WebSocket y lo declaro en
 el README.
+
+## Fase 3, Bloque 5 (notificaciones push)
+- Usé IA para el diseño: token en `perfiles`, envío desde el trigger `mensaje_creado` solo a los mencionados, y registro en `avisos` con id `{mensajeId}_{uid}` para que sea idempotente.
+- Error mío en el código: dejé el decorador del trigger encima de la función auxiliar `_avisar_menciones`. El emulador la tomó por una función y se apagó con "Invalid function id". Lo arreglé dejando el decorador solo en `mensaje_creado`.
+- Entiendo cada línea de `notificaciones_service.dart` y de `_avisar_menciones`; probé los tres casos (abierta, segundo plano, cerrada) en el emulador Pixel 7.

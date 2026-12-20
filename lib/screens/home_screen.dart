@@ -13,6 +13,7 @@ import '../widgets/fondo_messend.dart';
 import 'panel_screen.dart';
 import '../services/usuario_service.dart';
 import 'chat_en_vivo_screen.dart';
+import '../services/notificaciones_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
       onError: (e) => setState(() => _error = e),
     );
     _cargarUsuario();
+    NotificacionesService.instancia.iniciar();
   }
 
   @override
@@ -89,6 +91,16 @@ class _HomeScreenState extends State<HomeScreen> {
     } finally {
       if (mounted) setState(() => _guardandoUsuario = false);
     }
+  }
+
+  Future<void> _activarNotificaciones() async {
+    final ok = await NotificacionesService.instancia.pedirPermiso();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(ok
+          ? 'Notificaciones activadas'
+          : 'No se activaron las notificaciones (permiso denegado o no disponible aquí)'),
+    ));
   }
 
   Future<void> _cerrarSesion() async {
@@ -227,6 +239,12 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: _activarNotificaciones,
+            icon: const Icon(Icons.notifications_active_outlined),
+            label: const Text('Activar notificaciones'),
+          ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _cerrarSesion,
             icon: const Icon(Icons.logout),

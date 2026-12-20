@@ -382,7 +382,7 @@ flowchart LR
     App -- "escribe un mensaje" --> FS
     FS -. "4. disparador: mensaje_creado" .-> Fn
     Fn -- "actualiza el contador" --> FS
-    Fn -. "2. push (no implementado)" .-> FCM
+    Fn -. "2. push" .-> FCM
     FCM -. "notificación" .-> App
     App -. "3. WebSocket, en los dos sentidos" .- WS
 ```
@@ -452,6 +452,18 @@ sirve) y Python 3.12. Todo corre en local, sin claves.
 5. Pruebas por línea de comandos: `.\tools\peticiones.ps1` (peticiones a las
    funciones) y `functions\venv\Scripts\python.exe tools\probar_concurrencia.py reservar_nombre`
    (50 llamadas simultáneas).
+
+## Notificaciones push (Bloque 5)
+
+La app pide permiso de notificaciones solo cuando se pulsa "Activar notificaciones" en la pestaña Perfil. Entonces guarda el token de FCM en `perfiles/{uid}.fcmToken` y lo actualiza con `onTokenRefresh`.
+
+La función `mensaje_creado` (trigger de Firestore) avisa únicamente a los usuarios mencionados con `@nombre` en el mensaje, no a todos. Resuelve el nombre con `nombres_usuario/{nombre}`, obtiene el uid y lee su token. Cada aviso se registra en la colección `avisos`, con el id `{mensajeId}_{uid}`, así que si el evento llega duplicado no se envía dos veces. El documento guarda `enviado` y, si falla, `error`.
+
+Comportamiento en la app: con la app abierta sale una barra con "Ver"; en segundo plano y con la app cerrada, al pulsar la notificación se abre el detalle del mensaje (`onMessageOpenedApp` y `getInitialMessage`) Con la app cerrada, si no hay sesión activa, la app pide login y después abre el detalle del mensaje de la notificación.
+
+Cómo lo he probado: emulador de Android Pixel 7 con Google Play, con las funciones en el Emulator Suite enviando a FCM real. Para eso la clave de la cuenta de servicio se carga con `GOOGLE_APPLICATION_CREDENTIALS` desde una carpeta fuera del repositorio. El `.gitignore` excluye `*firebase-adminsdk*.json`.
+
+Limitaciones: no he implementado web ni iOS; cualquier usuario autenticado puede leer el `fcmToken` de otro por la regla de lectura de `perfiles`; y el contador `estadisticas/global` no es idempotente si el evento se repite.
 
 ## 14. Uso de IA
 
