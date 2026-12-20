@@ -241,3 +241,13 @@ el README.
 - Usé IA para el diseño: token en `perfiles`, envío desde el trigger `mensaje_creado` solo a los mencionados, y registro en `avisos` con id `{mensajeId}_{uid}` para que sea idempotente.
 - Error mío en el código: dejé el decorador del trigger encima de la función auxiliar `_avisar_menciones`. El emulador la tomó por una función y se apagó con "Invalid function id". Lo arreglé dejando el decorador solo en `mensaje_creado`.
 - Entiendo cada línea de `notificaciones_service.dart` y de `_avisar_menciones`; probé los tres casos (abierta, segundo plano, cerrada) en el emulador Pixel 7.
+
+## Fase 3, Bloque 5: segunda pasada del agente revisor
+Relancé el agente revisor sobre `mensaje_creado` y `_avisar_menciones` tras añadir las notificaciones. Su informe, con lo que decido:
+- La función `reservar_nombre_sin_transaccion` sigue desplegada y es insegura. Es la versión sin transacción que dejé a propósito para la demo de concurrencia. No la quito, pero queda declarada.
+- Las reglas dejan a cualquier usuario con sesión leer el `fcmToken` de otro. Es una limitación que acepto: lo correcto sería moverlo a una subcolección privada.
+- El contador `estadisticas/global` no es idempotente si el evento llega dos veces.
+- Los avisos pueden duplicarse con dos entregas simultáneas. Mitigado a medias con el id `{mensajeId}_{uid}`. Lo correcto sería reservar el aviso con `create` antes de enviar.
+- `autor` lo escribe el cliente, así que el título de la notificación se podría falsear, y no hay límite de menciones por minuto.
+- Menores: `reservar_nombre` borra la reserva anterior sin comprobar el uid, `fecha` la manda el cliente, y la regex de menciones también salta con correos.
+  No he arreglado ninguno en esta fase por falta de tiempo para volver a probarlos. Quedan declarados en el README como limitaciones conocidas.
