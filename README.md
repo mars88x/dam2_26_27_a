@@ -468,6 +468,9 @@ Limitaciones: no he implementado web ni iOS; cualquier usuario autenticado puede
 Limitaciones conocidas tras la revisión con el agente (detalle en IA.md): el título de la notificación usa el campo `autor` que escribe el cliente, no hay tope de menciones por minuto, 
 los avisos pueden duplicarse si dos entregas llegan a la vez, y `reservar_nombre_sin_transaccion` sigue en el código como demostración de la condición de carrera.
 
+### Pasarela de pago (Stripe)
+No la he implementado en esta fase. Necesitaba una cuenta de pruebas de Stripe y la CLI para recibir webhooks, y preferí dejar funcionando y probado el resto de bloques antes que entregar algo a medias.
+
 ## 14. Uso de IA
 
 El registro de uso de IA está en IA.md.
