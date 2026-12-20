@@ -50,10 +50,18 @@ class NotificacionesService {
   Future<void> _guardarToken(String token) async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
-    await FirebaseFirestore.instance
+
+    final perfil = FirebaseFirestore.instance
         .collection('perfiles')
-        .doc(uid)
-        .set({'fcmToken': token}, SetOptions(merge: true));
+        .doc(uid);
+
+    await perfil.collection('privado').doc('fcm').set({
+      'fcmToken': token,
+    }, SetOptions(merge: true));
+
+    await perfil.update({
+      'fcmToken': FieldValue.delete(),
+    });
   }
 
   void _enPrimerPlano(RemoteMessage m) {

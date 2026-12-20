@@ -6,11 +6,17 @@ service cloud.firestore {
          allow read: if request.auth != null;
          // El campo "usuario" solo lo escribe el servidor (Cloud Function).
          allow create: if request.auth != null && request.auth.uid == uid
-                       && !('usuario' in request.resource.data);
+                       && !('usuario' in request.resource.data)
+                       && !('fcmToken' in request.resource.data);
          allow update: if request.auth != null && request.auth.uid == uid
                        && request.resource.data.get('usuario', null)
-                          == resource.data.get('usuario', null);
+                          == resource.data.get('usuario', null)
+                          && !('fcmToken' in request.resource.data);
          allow delete: if false;
+         match /privado/{documento} {
+           allow read, write: if request.auth != null
+                              && request.auth.uid == uid;
+         }
        }
 
        match /pedidos/{id} {

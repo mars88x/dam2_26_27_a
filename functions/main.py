@@ -136,8 +136,14 @@ def _avisar_menciones(db, autor: str, texto: str, autor_uid: str, mensaje_id: st
         if previo.exists and previo.to_dict().get("enviado"):
             continue  # el mismo evento llegÃ³ dos veces: no se avisa dos veces
 
-        perfil = db.collection("perfiles").document(uid).get()
-        token = perfil.to_dict().get("fcmToken") if perfil.exists else None
+        privado = (
+            db.collection("perfiles")
+            .document(uid)
+            .collection("privado")
+            .document("fcm")
+            .get()
+        )
+        token = privado.to_dict().get("fcmToken") if privado.exists else None
         titulo = f"{autor or 'Alguien'} te ha mencionado"
         aviso = {
             "uid": uid,
